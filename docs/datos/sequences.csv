@@ -1,0 +1,11 @@
+mode,length,traces,expected_quits,observed_quits,false_positives,false_negatives,wrong_target_or_count,consumption_errors
+active,1,9,0,0,0,0,0,0
+active,2,81,2,2,0,0,0,0
+active,3,729,20,20,0,0,0,0
+active,4,6561,182,182,0,0,0,0
+active,5,59049,1640,1640,0,0,0,0
+paused,1,9,0,0,0,0,0,0
+paused,2,81,0,0,0,0,0,0
+paused,3,729,0,0,0,0,0,0
+paused,4,6561,0,0,0,0,0,0
+paused,5,59049,0,0,0,0,0,0

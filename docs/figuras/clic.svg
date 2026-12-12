@@ -1,0 +1,16 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="960" height="300" viewBox="0 0 960 300" role="img" aria-labelledby="title">
+<title id="title">Dos ventanas de una misma app antes y después de pulsar el botón rojo o Mayús y el botón rojo</title>
+<defs>
+<linearGradient id="bg" x2="1" y2="1"><stop stop-color="#12232f"/><stop offset="1" stop-color="#0b121a"/></linearGradient>
+<g id="window"><rect width="146" height="84" rx="9" fill="#eff3f5"/><path d="M0 24h146" stroke="#bccbd3"/><circle cx="14" cy="12" r="5.5" fill="#fd5f56"/><circle cx="31" cy="12" r="5.5" fill="#ffbd30"/><circle cx="48" cy="12" r="5.5" fill="#29ca42"/><path d="M16 40h93m-93 12h114M16 64h70" stroke="#c1d1d8" stroke-width="4" stroke-linecap="round"/></g>
+</defs>
+<rect width="960" height="300" rx="20" fill="url(#bg)"/>
+<g font-family="Helvetica,Arial,sans-serif" fill="#fafafa">
+<text x="38" y="46" font-size="26" font-weight="bold">PouchKit</text><text x="922" y="45" text-anchor="end" font-size="15" letter-spacing="2" fill="#9adbd5">COMPORTAMIENTO PREVISTO</text>
+<path d="M320 75v190M640 75v190" stroke="#39515c"/>
+<use xlink:href="#window" x="61" y="81"/><use xlink:href="#window" x="111" y="112"/>
+<circle cx="125" cy="124" r="11" stroke="#fc5148" stroke-width="2" fill="none"/>
+<g transform="translate(480 137)"><circle r="41" fill="#482c34"/><circle r="30" fill="#ff665d"/><path d="M-10 -10L10 10M10 -10L-10 10" stroke="#661e21" stroke-width="5" stroke-linecap="round"/></g>
+<use xlink:href="#window" x="727" y="96"/>
+<g text-anchor="middle" font-size="21" font-weight="bold"><text x="160" y="232">Dos ventanas</text><text x="480" y="232">Clic en el rojo</text><text x="800" y="232">Mayús + clic</text></g>
+<g text-anchor="middle" font-size="17" fill="#a5dcd9"><text x="160" y="260">Una misma aplicación</text><text x="480" y="260">Solicita salir de la app</text><text x="800" y="260">Cierra solo la ventana</text></g></g></svg>
