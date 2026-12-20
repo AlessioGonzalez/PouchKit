@@ -1,69 +1,33 @@
-# Instalar PouchKit en tu Mac
+# Instalar y recuperar PouchKit 2.0
 
-[Inicio](../README.md) · [Informe](informe.md)
+## Antes de conceder permisos
 
-En ** → Acerca de este Mac** comprueba que aparece un chip Apple de la serie M y macOS 13 o posterior. La compilación incluida es para arm64. Si tienes abierta otra copia de PouchKit, sal de ella antes de abrir la nueva para evitar dos filtros activos.
+Usa un Mac con Apple Silicon y macOS 13 o posterior. La compilación se dirige a macOS 13, aunque la compatibilidad con cada versión aún requiere pruebas. Si ya hay una copia de PouchKit abierta, sal de ella y conserva la app anterior hasta validar la actualización.
 
-## 1. Elige la descarga que tienes
+Desde la raíz del proyecto ejecuta `bash build.sh`. Mueve `build/PouchKit.app` a Aplicaciones y ábrela desde allí. La firma local no acredita al distribuidor. Si macOS la bloquea, revisa las fuentes y compila con `bash build.sh`. No desactives las protecciones de macOS.
 
-| Archivo | Qué hacer |
-|---|---|
-| PouchKit-0.2.0-Mac.zip, de la página de descarga | Doble clic en Finder. Debe aparecer PouchKit.app. Pasa al paso 2. |
-| PouchKit-main.zip (Code → Download ZIP) o clon de Git | Contienen el proyecto. Compila como se explica a continuación. |
-| Artefacto de GitHub Actions | Descomprime el paquete externo y después PouchKit-Mac.zip. |
+Busca el hámster Kibi en la barra de menús. Si falta el permiso se abrirán los ajustes. Elige la regla general antes de dar acceso. «Salir de toda la aplicación» puede afectar a otras ventanas abiertas. Para empezar con una sola aplicación, selecciona «Mantener el cierre habitual» y asigna «Salir de la app» solo a la aplicación de prueba.
 
-### Compilar el código
+En Ajustes del Sistema → Privacidad y seguridad → Accesibilidad, añade la copia de confianza. Si la conexión no se recupera, pulsa Reintentar. Tras reemplazar la app puede ser necesario volver a autorizarla. El permiso permite inspeccionar controles de otras aplicaciones.
 
-Abre Terminal desde Spotlight con ⌘ + espacio. Si nunca has usado Swift o Git en ese Mac, ejecuta el siguiente comando y espera a que termine el instalador. Si ya están instaladas las herramientas, continúa.
+## Reglas y simulación
 
-```bash
-xcode-select --install
-```
+En Aplicaciones, busca una app abierta o elige Añadir. Heredar utiliza la regla general. Cierre habitual deja el gesto a macOS. Salir de la app solicita la salida normal al pulsar y soltar en el mismo botón. Cambiar una regla cancela el objetivo pendiente. Una app puede preguntar si deseas guardar o rechazar la salida.
 
-Descomprime el código. En Terminal escribe `cd`, añade un espacio, arrastra desde Finder la carpeta en la que ves **build.sh**, y pulsa Intro. Ejecuta estas líneas de una en una.
+Probar regla muestra la decisión prevista sin generar clics. La pausa, la conexión y las excepciones influyen en el resultado. La simulación no comprueba físicamente la interfaz de la app.
 
-```bash
-ls build.sh
-bash build.sh
-open build
-```
+## Última ventana · Prueba voluntaria
 
-Comprueba que ves `40 checks passed`, que las cuatro últimas columnas de cada fila numérica tienen ceros y que el script termina sin errores. Si falla, no uses el contenido de una compilación anterior. En la carpeta abierta busca **PouchKit.app**. No hace falta instalar paquetes de Swift ni abrir un proyecto en Xcode.
+Solo TextEdit ofrece esta opción experimental. Cierra o guarda el trabajo real antes de probar. Pausa PouchKit, selecciona TextEdit y Última ventana. Abre dos ventanas vacías independientes en el mismo escritorio. Comprueba el paso 1, cierra una ventana, comprueba el paso 2, abre otra y comprueba el paso 3. Reanuda cuando aparezca la confirmación.
 
-## 2. Instalar y conceder Accesibilidad
+El recuento se comprueba al pulsar, al soltar y antes de enviar la petición. Si el primer recuento no es fiable se permite el clic nativo. Si la pulsación ya se interceptó y cambia el objetivo, el clic se cancela. La comprobación se pierde al desconectar, entrar en reposo o salir de TextEdit.
 
-1. Arrastra PouchKit.app a **Aplicaciones** en Finder. Si macOS oculta la extensión, verás **PouchKit**.
-2. Abre la app desde Aplicaciones. Funciona en la barra superior, sin ventana principal. Si aparece el aviso inicial, elige **Abrir Ajustes**.
-3. Ve a **Ajustes del Sistema → Privacidad y seguridad → Accesibilidad**. Es el panel de permisos dentro de Privacidad y seguridad.
-4. Si PouchKit no está en la lista, pulsa **+**, selecciona Aplicaciones → PouchKit y confirma. Activa su interruptor y autoriza el cambio si macOS lo solicita.
-5. PouchKit se conecta sola en unos segundos; si no, pulsa **PK ! → Reintentar**. Al pulsar **PK** debería verse **PouchKit · Activo**. Si sigue desconectado, pulsa **Salir de PouchKit** y ábrelo de nuevo.
+El recuento de Accesibilidad puede omitir ventanas o pestañas. Evita este modo con varios escritorios, ventanas minimizadas, pantalla completa, pestañas o diálogos. Mantén Mayús desde antes de pulsar para preservar el cierre habitual.
 
-El permiso permite inspeccionar controles de otras aplicaciones. Revisa la procedencia de la copia. La firma local no acredita la identidad del distribuidor. Si macOS bloquea el archivo descargado, puedes revisar las fuentes y compilar en tu equipo. Mantén activas las protecciones del sistema.
+## Copias y vuelta atrás
 
-## 3. Verificar sin arriesgar documentos
+Diagnóstico → Exportar guarda las reglas y los identificadores de aplicación. Trata el JSON como información privada. Al importar o restablecer se conserva una copia anterior si los ajustes vigentes son válidos. Recuperar copia deja la app en pausa. El inicio de sesión y la autorización del sistema se administran fuera del JSON.
 
-Guarda el trabajo pendiente y cierra todos los documentos de TextEdit. Abre dos ventanas vacías independientes. Si están en pestañas, sepáralas antes de probar.
+Los archivos locales están en `~/Library/Application Support/PouchKit/`. Si la configuración es incompatible, el filtro se detiene. Recupera una copia válida o restablece los ajustes antes de reanudar.
 
-| Acción | Resultado esperado |
-|---|---|
-| Mayús pulsada antes de hacer clic en el rojo | Queda una ventana y TextEdit sigue ejecutándose |
-| Abre otra ventana, pulsa el rojo y suelta fuera | Ambas permanecen abiertas |
-| Clic normal en el rojo | Se solicita salir de TextEdit con las dos ventanas |
-| Busca TextEdit en Monitor de Actividad | Si aceptó la salida, su proceso habrá desaparecido |
-
-## Si algo falla
-
-| Síntoma | Acción |
-|---|---|
-| Terminal indica que no encuentra build.sh | Repite el paso de arrastrar la carpeta descomprimida que contiene el archivo. |
-| Falta swiftc o no hay SDK | Instala o actualiza las herramientas de Xcode y comprueba `xcrun swiftc --version`. |
-| PK ! persiste tras actualizar | Sal de PouchKit, retira la copia anterior del panel de permisos, añade la de Aplicaciones y ábrela otra vez. |
-| PK Ⅱ | Selecciona **Reanudar**. |
-| Funciona en TextEdit pero no en otra app | Comprueba si es Finder o si usa controles propios. Usa ⌘ + Q para salir manualmente. |
-| Una app pregunta si debe guardar | Responde al diálogo. Cancelar puede mantener la app abierta. |
-
-## Actualizar o desinstalar
-
-Selecciona **PK → Salir de PouchKit**. Para actualizar, reemplaza la app y revisa el permiso de nuevo. Para quitarla, retírala de Accesibilidad y mueve la app a la papelera. Esta versión no instala un servicio de inicio automático.
-
-[Guía de permisos de Apple](https://support.apple.com/es-es/guide/mac-help/mh43185/mac) · [Herramientas de Xcode](https://developer.apple.com/documentation/xcode/installing-the-command-line-tools/)
+Para volver a la beta, desactiva el inicio de sesión, sal de PouchKit, conserva el JSON fuera de la carpeta de la app y reemplaza la nueva versión por la anterior. La beta 0.2.0 no interpreta las reglas de la 2.0. Para desinstalar, desactiva también el permiso y mueve la app a la papelera.
