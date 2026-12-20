@@ -4,11 +4,13 @@
 
 El botón rojo puede solicitar la salida de una app completa o conservar el cierre habitual de macOS. Kibi, en la barra de menús, permite pausar, excluir la app actual y editar sus reglas. **La regla inicial solicita salir de toda la aplicación.** Pulsa Mayús antes del clic para cerrar solo la ventana. PouchKit nunca fuerza el cierre.
 
-[Compilar](#compilar) · [Instalación](docs/instalacion.md) · [Pruebas y compatibilidad](docs/validacion.md) · [Compilación en GitHub Actions](.github/workflows/build.yml)
+[Compilar](#compilar) · [Instalación](docs/instalacion.md) · [Pruebas y compatibilidad](docs/validacion.md)
+
+Para descargar la app compilada, abre **Actions → PouchKit** en el repositorio. Selecciona una ejecución correcta y descarga el artefacto **PouchKit-Mac**. Descomprime el artefacto y después el ZIP de la app.
 
 ## Primer uso
 
-1. Compila el proyecto y mueve `build/PouchKit.app` a Aplicaciones. Cierra la utilidad anterior antes de actualizar. Esta compilación tiene firma local y carece de notarización. Si macOS impide abrirla, mantén activadas sus protecciones y compila el código localmente.
+1. Mueve `PouchKit.app` a Aplicaciones. Si compilaste el proyecto, la encontrarás en `build/`. Cierra la utilidad anterior antes de actualizar. Esta compilación tiene firma local y carece de notarización. Si macOS impide abrirla, mantén activadas sus protecciones y compila el código localmente.
 2. Abre PouchKit. Revisa la regla general antes de conceder Accesibilidad. Para usarlo solo en algunas aplicaciones elige «Mantener el cierre habitual» y configura excepciones.
 3. En Ajustes del Sistema → Privacidad y seguridad → Accesibilidad, autoriza únicamente la copia de confianza. Prueba con documentos vacíos. Finder, Dock, SystemUIServer, loginwindow y PouchKit están protegidos.
 
