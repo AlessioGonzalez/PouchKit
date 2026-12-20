@@ -147,7 +147,7 @@ struct SettingsView: View {
         Section("Al iniciar sesión") {
           Toggle(
             "Abrir PouchKit al iniciar sesión",
-            isOn: Binding(get: { model.login }, set: model.setLogin))
+            isOn: Binding(get: { model.login }, set: { model.setLogin($0) }))
           if model.loginPending {
             Button("Autorizar en Ajustes del Sistema…") {
               SMAppService.openSystemSettingsLoginItems()
