@@ -1,0 +1,22 @@
+name: PouchKit
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  mac:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compilar y verificar
+        run: bash build.sh
+      - name: Verificar el paquete
+        run: cd build && shasum -a 256 -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PouchKit-Mac
+          path: |
+            build/PouchKit-*-Mac.zip
+            build/SHA256SUMS
+            build/Mini-Kibi.png
