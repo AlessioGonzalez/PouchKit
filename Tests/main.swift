@@ -1,6 +1,7 @@
 import ApplicationServices
 
 var count = 0
+@MainActor
 func check(_ value: Bool, line: UInt = #line) {
   precondition(value, "Failed at line \(line)")
   count += 1
@@ -25,6 +26,7 @@ check(!belongsToStandardWindow(nil, ownsButton: true))
 
 var click = Click<String>()
 var exits: [String] = []
+@MainActor
 func send(_ event: CGEventType, _ button: String? = nil) -> Bool {
   click.process(event, hit: { button }, quit: { exits.append($0) })
 }

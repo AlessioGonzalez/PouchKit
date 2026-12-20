@@ -1,55 +1,36 @@
-# PouchKit
+# PouchKit 2.0 · Candidata de prueba
 
-Utilidad para macOS que permite salir de una aplicación con el botón rojo de cualquiera de sus ventanas. Si estás escribiendo en dos documentos y solo quieres cerrar uno, mantén pulsada **Mayús** mientras haces clic. Desde **PK** en la barra de menús puedes pausar PouchKit o salir de la utilidad.
+<img src="Resources/Kibi.svg" width="72" alt="Kibi">
 
-![Esquema de dos ventanas y las dos formas de cerrarlas](docs/figuras/clic.svg)
+El botón rojo puede solicitar la salida de una app completa o conservar el cierre habitual de macOS. Kibi, en la barra de menús, permite pausar, excluir la app actual y editar sus reglas. **La regla inicial solicita salir de toda la aplicación.** Pulsa Mayús antes del clic para cerrar solo la ventana. PouchKit nunca fuerza el cierre.
 
-**[Leer el informe completo](docs/informe.md)** · [Versión web para abrir en local](docs/index.html) · [Instalación detallada](docs/instalacion.md) · [Datos del ensayo](docs/datos/)
+[Compilar](#compilar) · [Instalación](docs/instalacion.md) · [Pruebas y compatibilidad](docs/validacion.md) · [Compilación en GitHub Actions](.github/workflows/build.yml)
 
-> **Beta 0.2.0** · Mac con Apple Silicon · macOS 13 o posterior. El clic normal afecta a **todas las ventanas de la aplicación**. La app puede pedir guardar, cancelar o rechazar la salida. PouchKit nunca fuerza el cierre.
+## Primer uso
 
-## Qué hay aquí
+1. Compila el proyecto y mueve `build/PouchKit.app` a Aplicaciones. Cierra la utilidad anterior antes de actualizar. Esta compilación tiene firma local y carece de notarización. Si macOS impide abrirla, mantén activadas sus protecciones y compila el código localmente.
+2. Abre PouchKit. Revisa la regla general antes de conceder Accesibilidad. Para usarlo solo en algunas aplicaciones elige «Mantener el cierre habitual» y configura excepciones.
+3. En Ajustes del Sistema → Privacidad y seguridad → Accesibilidad, autoriza únicamente la copia de confianza. Prueba con documentos vacíos. Finder, Dock, SystemUIServer, loginwindow y PouchKit están protegidos.
 
-| Ruta | Contenido |
-|---|---|
-| [docs/](docs/) | Informe en Markdown y HTML, figura, datos y guía de instalación |
-| [Sources/](Sources/) | Integración con macOS y lógica del clic en Swift |
-| [Tests/](Tests/) | Pruebas puntuales y enumeración de secuencias de eventos |
-| [scripts/](scripts/) | Control experimental y generación de la versión web |
-| [build.sh](build.sh) | Compilación, pruebas, firma local y creación del ZIP |
-| [Flujo de GitHub Actions](.github/workflows/build.yml) | Compila y empaqueta en macOS con cada cambio |
+## Qué incluye
 
-## Empezar en 3 pasos
+- Pausa persistente, cancelación de gestos al cambiar reglas, recuperación tras reposo y bloqueo de instancias simultáneas de la nueva versión.
+- Reglas por identificador de aplicación, búsqueda, excepciones y simulador local. Mayús, Control, Comando y Opción al pulsar conservan el comportamiento nativo.
+- «Última ventana» experimental para TextEdit. Solo se habilita tras comprobar 2 → 1 → 2 ventanas en la misma sesión. Consulta los límites antes de activarlo.
+- Inicio de sesión opcional, importación y exportación JSON y copia anterior a la importación. Los ajustes importados se aplican en pausa.
+- Diagnóstico local y voluntario de tiempos en memoria. Sin historial de posiciones, títulos, contenido de documentos ni servicios de red en la app.
 
-1. **Consigue la app.** Si tienes el ZIP de la app (`PouchKit-0.2.0-Mac.zip` de la página de descarga o `PouchKit-Mac.zip` del artefacto de GitHub Actions), descomprímelo. Si descargaste el código con **Code → Download ZIP**, descomprímelo, abre Terminal, escribe `cd ` con un espacio, arrastra la carpeta que contiene `build.sh` y pulsa Intro. Ejecuta `bash build.sh`. Encontrarás la app en `build/PouchKit.app`. [Requisitos y solución de errores](docs/instalacion.md).
-2. **Instálala.** Mueve `PouchKit.app` a Aplicaciones y ábrela desde allí. Busca **PK** arriba, junto al reloj. Esta beta tiene firma local y carece de notarización de Apple.
-3. **Dale permiso.** Ve a **Ajustes del Sistema → Privacidad y seguridad → Accesibilidad**, añade PouchKit con **+** si hace falta y activa el interruptor. PouchKit se conecta sola en unos segundos; también puedes pulsar **PK ! → Reintentar**. Si persiste el aviso, sal de PouchKit y ábrela de nuevo.
+## Compilar
 
-Prueba primero con dos ventanas vacías de TextEdit y sin otros documentos abiertos. Con Mayús + clic debería quedar una. Abre otra y pulsa el rojo sin Mayús. Comprueba en Monitor de Actividad si TextEdit ha salido. Finder está excluido.
+Necesitas un Mac con Apple Silicon, Swift 6 y las herramientas de Xcode. El destino mínimo declarado es macOS 13. Desde la raíz del proyecto ejecuta lo siguiente.
 
-## Estado
+```bash
+bash build.sh
+(cd build && shasum -a 256 -c SHA256SUMS)
+```
 
-| Parte | Resultado |
-|---|---|
-| Compilación arm64 y verificación de firma local | Comprobadas en macOS 27.0 |
-| Filtros y gestos | 40 comprobaciones superadas |
-| Secuencias simuladas de uno a cinco eventos | 132.858 evaluadas, sin discrepancias |
-| Control con un fallo introducido a propósito | 1.844 falsos positivos detectados |
-| Accesibilidad, clic físico y salida del proceso | Pendientes de validación en sesión gráfica |
-| Distribución | Sin firma Developer ID ni notarización |
+El script ejecuta las pruebas, crea `build/PouchKit.app` y verifica la firma local tras extraer el ZIP. GitHub Actions utiliza el mismo proceso. Los archivos CSV de referencia se generan a partir de secuencias simuladas. La plantilla manual se proporciona vacía.
 
-El [apartado 4 del informe](docs/informe.md#4-resultados) separa las simulaciones de las pruebas con aplicaciones reales. La figura es un esquema del comportamiento previsto.
+Esta edición usa el identificador `org.pouchkit.PouchKit`. Al cambiar de edición, sal de la copia anterior antes de abrir la nueva y comprueba los permisos.
 
-## Privacidad
-
-PouchKit observa los eventos del botón izquierdo y consulta el elemento bajo el puntero. No guarda un historial de clics ni envía datos a servidores. Concede Accesibilidad solo a una copia en la que confíes. Los controles personalizados pueden quedar fuera de la detección.
-
-## Licencia
-
-Código y documentación bajo licencia [MIT](LICENSE). Proyecto independiente de Apple.
-
----
-
-## English summary
-
-PouchKit is a Swift menu bar utility for Apple Silicon Macs. Clicking a standard red close button requests a normal quit for the entire app. Hold Shift to keep the default window action. Run `bash build.sh`, move `build/PouchKit.app` to Applications, enable Accessibility under Privacy & Security and select **PK ! → Reintentar**. This beta is ad hoc signed. The [report](docs/informe.md) includes reproducible, bounded tests of the click logic. Real desktop interaction remains unverified.
+Código Swift con AppKit y SwiftUI. [Licencia MIT](LICENSE).

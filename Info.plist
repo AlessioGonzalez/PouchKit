@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <plist version="1.0"><dict>
+<key>CFBundleIconFile</key><string>Kibi</string>
 <key>CFBundleName</key><string>PouchKit</string>
 <key>CFBundleExecutable</key><string>PouchKit</string>
-<key>CFBundleIdentifier</key><string>io.github.alessiogonzalez.PouchKit</string>
+<key>CFBundleIdentifier</key><string>org.pouchkit.PouchKit</string>
 <key>CFBundlePackageType</key><string>APPL</string>
-<key>CFBundleShortVersionString</key><string>0.2.0</string>
-<key>CFBundleVersion</key><string>2</string>
+<key>CFBundleShortVersionString</key><string>2.0.0</string>
+<key>CFBundleVersion</key><string>200</string>
 <key>LSMinimumSystemVersion</key><string>13.0</string>
 <key>LSUIElement</key><true/>
 </dict></plist>
