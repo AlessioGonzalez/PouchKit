@@ -143,3 +143,16 @@
   };
   abre();
 })();
+
+/* Una línea une los cuatro pasos y se dibuja al bajar. Cada número se hunde como un botón cuando la línea llega. */
+(() => {
+  const ol = document.querySelector('.instalar ol'), pasos = [...ol.children], quieto = matchMedia('(prefers-reduced-motion:reduce)');
+  function dibuja() {
+    const r = ol.getBoundingClientRect(), fin = pasos.at(-1).offsetTop + 28;
+    const y = quieto.matches ? fin : Math.min(fin, Math.max(0, innerHeight * .68 - r.top));
+    ol.style.setProperty('--fin', fin - 28 + 'px'); ol.style.setProperty('--k', fin > 28 ? Math.max(0, y - 28) / (fin - 28) : 1);
+    pasos.forEach(p => p.classList.toggle('llega', y >= p.offsetTop + 28));
+  }
+  new ResizeObserver(dibuja).observe(ol); addEventListener('scroll', dibuja, {passive: true}); quieto.addEventListener('change', dibuja);
+  ol.classList.add('viva');
+})();
