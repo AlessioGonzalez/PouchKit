@@ -4,7 +4,7 @@
 
 Usa un Mac con Apple Silicon y macOS 13 o posterior. La compilación se dirige a macOS 13, aunque la compatibilidad con cada versión aún requiere pruebas. Si ya hay una copia de PouchKit abierta, sal de ella y conserva la app anterior hasta validar la actualización.
 
-Desde la raíz del proyecto ejecuta `bash build.sh`. Mueve `build/PouchKit.app` a Aplicaciones y ábrela desde allí. La firma local no acredita al distribuidor. Si macOS la bloquea, revisa las fuentes y compila con `bash build.sh`. No desactives las protecciones de macOS.
+Descarga `PouchKit-Mac.zip` de la [última versión](https://github.com/AlessioGonzalez/PouchKit/releases/latest) y descomprímelo, o ejecuta `bash build.sh` desde la raíz del proyecto para obtener `build/PouchKit.app`. Mueve la app a Aplicaciones y ábrela desde allí. La firma local no acredita al distribuidor. Si macOS la bloquea, revisa las fuentes y compila con `bash build.sh`. No desactives las protecciones de macOS.
 
 Busca el hámster Kibi en la barra de menús. Si falta el permiso se abrirán los ajustes. Elige la regla general antes de dar acceso. «Salir de toda la aplicación» puede afectar a otras ventanas abiertas. Para empezar con una sola aplicación, selecciona «Mantener el cierre habitual» y asigna «Salir de la app» solo a la aplicación de prueba.
 

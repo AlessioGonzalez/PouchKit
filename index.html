@@ -19,7 +19,7 @@
 <link rel="icon" type="image/svg+xml" href="web/logo.svg">
 <link rel="preload" href="web/BricolageGrotesque-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="web/kit.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"PouchKit","applicationCategory":"UtilitiesApplication","operatingSystem":"macOS 13","softwareVersion":"2.0.0","description":"Utilidad para la barra de menús: el botón rojo sale de toda la app y Mayús + clic cierra solo esa ventana.","license":"https://opensource.org/license/mit","url":"https://alessiogonzalez.github.io/PouchKit/","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Person","name":"Alessio Gonzalez"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"PouchKit","applicationCategory":"UtilitiesApplication","operatingSystem":"macOS 13","softwareVersion":"2.0.0","downloadUrl":"https://github.com/AlessioGonzalez/PouchKit/releases/latest/download/PouchKit-Mac.zip","description":"Utilidad para la barra de menús: el botón rojo sale de toda la app y Mayús + clic cierra solo esa ventana.","license":"https://opensource.org/license/mit","url":"https://alessiogonzalez.github.io/PouchKit/","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Person","name":"Alessio Gonzalez"}}</script>
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -33,7 +33,8 @@
   <h1>El botón rojo sale de la app.</h1>
   <div class="entrada">
     <p>En macOS, cerrar la ventana deja la app abierta. Con PouchKit, un clic en el botón rojo le pide a la app que salga. Con Mayús, se cierra solo esa ventana.</p>
-    <a class="boton" href="#instalar">Instalar en tu Mac</a>
+    <a class="boton" href="https://github.com/AlessioGonzalez/PouchKit/releases/latest/download/PouchKit-Mac.zip">Descargar para Mac</a>
+    <p class="req">Para Apple Silicon. <a href="#instalar">Antes de abrirla</a></p>
   </div>
 
   <div class="mac" id="mac" aria-label="Simulación de un escritorio de Mac" role="group">
@@ -98,16 +99,16 @@
   <h2>Instálalo en cuatro pasos</h2>
   <p class="intro">Necesitas un Mac con Apple Silicon. El mínimo declarado es macOS 13.</p>
   <ol>
-    <li><h3>Consigue la app</h3><p>Compílala con Swift 6 y las herramientas de Xcode:</p>
+    <li><h3>Descarga y descomprime</h3><p><a class="boton" href="https://github.com/AlessioGonzalez/PouchKit/releases/latest/download/PouchKit-Mac.zip">Descargar la 2.0</a></p>
+      <details><summary>Prefiero compilarla yo</summary><p>Necesitas Swift 6 y las herramientas de Xcode. La app queda en <code>build/PouchKit.app</code>.</p>
       <div class="orden"><pre><code id="orden">git clone https://github.com/AlessioGonzalez/PouchKit.git
 cd PouchKit
-bash build.sh</code></pre><button type="button" id="copiar">Copiar</button></div>
-      <p>O descarga <b>PouchKit-Mac</b> desde una ejecución correcta en <a href="https://github.com/AlessioGonzalez/PouchKit/actions">Actions</a>. Hace falta una cuenta de GitHub.</p></li>
-    <li><h3>Muévela a Aplicaciones</h3><p>La compilación propia queda en <code>build/PouchKit.app</code>. Si tienes una versión anterior abierta, sal de ella antes.</p></li>
+bash build.sh</code></pre><button type="button" id="copiar">Copiar</button></div></details></li>
+    <li><h3>Muévela a Aplicaciones</h3><p>Arrastra <b>PouchKit.app</b> a la carpeta Aplicaciones y ábrela desde ahí. Si tienes una versión anterior abierta, sal de ella antes.</p></li>
     <li><h3>Elige la regla antes de dar permiso</h3><p>La regla inicial sale de toda la app. Para probar con una sola, elige «Mantener el cierre habitual» y añade esa app como excepción.</p></li>
     <li><h3>Autoriza Accesibilidad</h3><p>Está en Ajustes del Sistema, Privacidad y seguridad, Accesibilidad. Haz la primera prueba con documentos vacíos.</p></li>
   </ol>
-  <p class="aviso"><b>Sin notarizar.</b> La app lleva firma local, no de Apple. Si macOS la bloquea, compila el código tú y deja activas las protecciones del sistema.</p>
+  <p class="aviso"><b>Sin notarizar.</b> La app lleva firma local, no de Apple. Si macOS la bloquea, compílala tú o mira cómo <a href="https://support.apple.com/es-es/guide/mac-help/mh40616/mac">abrir apps de desarrolladores no identificados</a>. No desactives Gatekeeper.</p>
   <p><a href="https://github.com/AlessioGonzalez/PouchKit/blob/main/docs/instalacion.md">Guía completa: reglas, copias y vuelta atrás</a></p>
 </section>
 
@@ -138,7 +139,7 @@ bash build.sh</code></pre><button type="button" id="copiar">Copiar</button></div
 
 <footer>
   <p>PouchKit es gratis y de código abierto, con licencia MIT. Proyecto independiente de Apple.</p>
-  <nav aria-label="Pie"><a href="https://github.com/AlessioGonzalez/PouchKit">GitHub</a><a href="https://alessiogonzalez.github.io/PouchBrisa/">PouchBrisa</a><a href="https://alessiogonzalez.github.io/pouchvoice/">PouchVoice</a><a href="https://alessiogonzalez.github.io/Portfolio/">Alessio Gonzalez</a></nav>
+  <nav aria-label="Pie"><a href="https://github.com/AlessioGonzalez/PouchKit">GitHub</a><a href="https://alessiogonzalez.github.io/PouchBrisa/">PouchBrisa</a><a href="https://alessiogonzalez.github.io/pouchvoice/">PouchVoice</a><a href="https://alessiogonzalez.github.io/obsidian-portable-cerebro/">Obsidian portable</a><a href="https://alessiogonzalez.github.io/Portfolio/">Alessio Gonzalez</a></nav>
 </footer>
 <script src="web/kit.js" defer></script>
 </body>
