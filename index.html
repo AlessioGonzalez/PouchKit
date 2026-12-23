@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PouchKit: el botón rojo sale de la app en tu Mac</title>
+<meta name="description" content="Utilidad para la barra de menús de macOS. Un clic en el botón rojo sale de toda la app y Mayús + clic cierra solo esa ventana. Código abierto, sin red.">
+<meta name="theme-color" content="#FF5F57">
+<link rel="canonical" href="https://alessiogonzalez.github.io/PouchKit/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="PouchKit: el botón rojo sale de la app">
+<meta property="og:description" content="Un clic en el botón rojo sale de toda la app. Mayús + clic cierra solo esa ventana.">
+<meta property="og:url" content="https://alessiogonzalez.github.io/PouchKit/">
+<meta property="og:image" content="https://alessiogonzalez.github.io/PouchKit/web/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="El hámster Kibi junto al botón rojo de una ventana de Mac">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="web/logo.svg">
+<link rel="preload" href="web/BricolageGrotesque-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="web/kit.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"PouchKit","applicationCategory":"UtilitiesApplication","operatingSystem":"macOS 13","softwareVersion":"2.0.0","description":"Utilidad para la barra de menús: el botón rojo sale de toda la app y Mayús + clic cierra solo esa ventana.","license":"https://opensource.org/license/mit","url":"https://alessiogonzalez.github.io/PouchKit/","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Person","name":"Alessio Gonzalez"}}</script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cab">
+  <a class="marca" href="#contenido"><img src="web/logo.svg" width="48" height="48" alt="">PouchKit</a>
+  <nav aria-label="Principal"><a href="#reglas">Reglas</a><a href="#instalar">Instalar</a><a href="#pruebas">Pruebas</a><a href="https://github.com/AlessioGonzalez/PouchKit">Código</a></nav>
+</header>
+
+<main id="contenido">
+<section class="portada">
+  <h1>El botón rojo sale de la app.</h1>
+  <div class="entrada">
+    <p>En macOS, cerrar la ventana deja la app abierta. Con PouchKit, un clic en el botón rojo le pide a la app que salga. Con Mayús, se cierra solo esa ventana.</p>
+    <a class="boton" href="#instalar">Instalar en tu Mac</a>
+  </div>
+
+  <div class="mac" id="mac" aria-label="Simulación de un escritorio de Mac" role="group">
+    <div class="barra">
+      <b id="delante">TextEdit</b>
+      <span class="hueco"></span>
+      <button id="kibi" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="menu"><img src="web/kibi.svg" width="24" height="24" alt="Menú de PouchKit"><i id="aviso" hidden aria-hidden="true"></i></button>
+      <div class="menu" id="menu" hidden>
+        <p id="m-estado">PouchKit · Activo</p>
+        <button type="button" id="m-pausa">Pausar</button>
+        <hr>
+        <p id="m-app"></p><p id="m-motivo"></p>
+        <button type="button" id="m-excluir"></button>
+        <hr>
+        <p>⇧ Clic para cerrar solo la ventana</p>
+      </div>
+    </div>
+    <div class="mesa" id="mesa"></div>
+    <div class="dock" id="dock" role="group" aria-label="Dock"></div>
+  </div>
+  <div class="mandos">
+    <p id="dice" role="status">Pulsa el botón rojo de cualquier ventana.</p>
+    <button class="tecla" id="mayus" type="button" aria-pressed="false">⇧ Mayús</button>
+    <button class="llano" id="otra" type="button">Abrir todo otra vez</button>
+  </div>
+  <p class="pie-demo">Simulación en el navegador con las mismas reglas que la app. No toca tu Mac.</p>
+</section>
+
+<section class="reglas" id="reglas">
+  <h2>Qué hace cada clic</h2>
+  <table>
+    <thead><tr><th scope="col">Tú haces</th><th scope="col">PouchKit hace</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Clic en el botón rojo</th><td>Pide a la app que salga, con todas sus ventanas. Si hay algo sin guardar, la app te pregunta.</td></tr>
+      <tr><th scope="row"><kbd>⇧</kbd> y clic</th><td>Nada: macOS cierra solo esa ventana. Con Control, Comando u Opción pasa lo mismo.</td></tr>
+      <tr><th scope="row">Pulsas y sueltas fuera</th><td>Nada. La salida solo se pide si sueltas en el mismo botón.</td></tr>
+      <tr><th scope="row">Clic en una app excluida</th><td>Nada. Cada app puede tener su propia regla.</td></tr>
+      <tr><th scope="row">Clic en Finder</th><td>Nada. Finder, el Dock, la barra del sistema, la pantalla de acceso y PouchKit están protegidos.</td></tr>
+      <tr><th scope="row">Clic en pausa</th><td>Nada. La pausa se mantiene aunque reinicies la app.</td></tr>
+    </tbody>
+  </table>
+  <p class="aparte"><b>Nunca fuerza el cierre.</b> Una app puede pedirte que guardes o negarse a salir, y PouchKit lo respeta.</p>
+</section>
+
+<section class="hamster">
+  <img src="web/kibi.svg" width="520" height="520" alt="Kibi, el hámster de PouchKit, con una tarjeta de código en las patas" loading="lazy">
+  <div>
+    <h2>Kibi vive en la barra de menús</h2>
+    <p>Desde su menú pausas PouchKit, excluyes la app que tienes delante o cambias su regla. Si está en pausa o sin conexión, lo avisa con una marca a su derecha.</p>
+    <h3>Lo que no hace</h3>
+    <ul>
+      <li>No usa la red.</li>
+      <li>No guarda títulos, documentos ni posiciones del ratón.</li>
+      <li>No aplica reglas importadas sin avisar: entran en pausa y conserva una copia de las anteriores.</li>
+    </ul>
+    <h3>Lo que sí necesita</h3>
+    <p>El permiso de Accesibilidad de macOS. Permite inspeccionar los controles de otras apps, así que dáselo solo a una copia en la que confíes.</p>
+  </div>
+</section>
+
+<section class="instalar" id="instalar">
+  <h2>Instálalo en cuatro pasos</h2>
+  <p class="intro">Necesitas un Mac con Apple Silicon. El mínimo declarado es macOS 13.</p>
+  <ol>
+    <li><h3>Consigue la app</h3><p>Compílala con Swift 6 y las herramientas de Xcode:</p>
+      <div class="orden"><pre><code id="orden">git clone https://github.com/AlessioGonzalez/PouchKit.git
+cd PouchKit
+bash build.sh</code></pre><button type="button" id="copiar">Copiar</button></div>
+      <p>O descarga <b>PouchKit-Mac</b> desde una ejecución correcta en <a href="https://github.com/AlessioGonzalez/PouchKit/actions">Actions</a>. Hace falta una cuenta de GitHub.</p></li>
+    <li><h3>Muévela a Aplicaciones</h3><p>La compilación propia queda en <code>build/PouchKit.app</code>. Si tienes una versión anterior abierta, sal de ella antes.</p></li>
+    <li><h3>Elige la regla antes de dar permiso</h3><p>La regla inicial sale de toda la app. Para probar con una sola, elige «Mantener el cierre habitual» y añade esa app como excepción.</p></li>
+    <li><h3>Autoriza Accesibilidad</h3><p>Está en Ajustes del Sistema, Privacidad y seguridad, Accesibilidad. Haz la primera prueba con documentos vacíos.</p></li>
+  </ol>
+  <p class="aviso"><b>Sin notarizar.</b> La app lleva firma local, no de Apple. Si macOS la bloquea, compila el código tú y deja activas las protecciones del sistema.</p>
+  <p><a href="https://github.com/AlessioGonzalez/PouchKit/blob/main/docs/instalacion.md">Guía completa: reglas, copias y vuelta atrás</a></p>
+</section>
+
+<section class="pruebas" id="pruebas">
+  <h2>Es una candidata de prueba</h2>
+  <p class="intro">La versión 2.0 pasa todas sus pruebas automáticas. Falta comprobarla a mano en más equipos.</p>
+  <div class="dos">
+    <div><h3>Comprobado</h3>
+      <dl>
+        <div><dt>597.870</dt><dd>trazas con cambios de modo y cancelaciones, sin discrepancias</dd></div>
+        <div><dt>132.858</dt><dd>secuencias de clic en modo fijo, idénticas a la referencia</dd></div>
+        <div><dt>922</dt><dd>comprobaciones de reglas, copias y estadísticas</dd></div>
+        <div><dt>40</dt><dd>comprobaciones de filtros y gestos</dd></div>
+      </dl>
+      <p>Son pruebas del código, con secuencias simuladas.</p></div>
+    <div><h3>Pendiente</h3>
+      <ul>
+        <li>Clic físico con TextEdit y una segunda app.</li>
+        <li>VoiceOver y manejo completo con teclado.</li>
+        <li>Varios escritorios, pantalla completa y uso prolongado.</li>
+        <li>Firma Developer ID y notarización.</li>
+      </ul>
+      <p>El modo «Última ventana», que solo sale al cerrar la última, es experimental y funciona únicamente en TextEdit.</p></div>
+  </div>
+  <p><a href="https://github.com/AlessioGonzalez/PouchKit/blob/main/docs/validacion.md">Matriz de validación completa</a></p>
+</section>
+</main>
+
+<footer>
+  <p>PouchKit es gratis y de código abierto, con licencia MIT. Proyecto independiente de Apple.</p>
+  <nav aria-label="Pie"><a href="https://github.com/AlessioGonzalez/PouchKit">GitHub</a><a href="https://alessiogonzalez.github.io/PouchBrisa/">PouchBrisa</a><a href="https://alessiogonzalez.github.io/pouchvoice/">PouchVoice</a><a href="https://alessiogonzalez.github.io/Portfolio/">Alessio Gonzalez</a></nav>
+</footer>
+<script src="web/kit.js" defer></script>
+</body>
+</html>
