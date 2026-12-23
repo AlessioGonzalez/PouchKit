@@ -22,7 +22,8 @@ code,pre{font-family:ui-monospace,Menlo,monospace;font-size:.92em}
 .cab{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.1rem var(--lado)}
 .marca{display:flex;align-items:center;gap:.55rem;font-weight:700;font-size:1.25rem;text-decoration:none}
 .cab nav{display:flex;gap:1.6rem}
-.cab nav a{text-decoration:none;padding:.3rem 0}
+.cab a,footer a{min-height:2.75rem;display:inline-flex;align-items:center}
+.cab nav a{text-decoration:none}
 .cab nav a:hover{text-decoration:underline;text-decoration-color:currentColor}
 
 .portada{padding:clamp(1.5rem,4vw,3.2rem) var(--lado) clamp(2.5rem,5vw,4.5rem);display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(1.5rem,3vw,2.6rem) 3rem;align-items:end}
@@ -31,6 +32,7 @@ h1{font-size:clamp(2.9rem,7.4vw,6.6rem);line-height:.92;letter-spacing:-.045em}
 .entrada p{font-size:1.2rem;max-width:34ch;margin-bottom:1.3rem}
 .boton{display:inline-block;background:var(--tinta);color:#fff;text-decoration:none;font-weight:700;padding:.8rem 1.35rem;border-radius:999px}
 .boton:hover{background:#452a1a}
+.entrada .req{font-size:1rem;margin:.7rem 0 0}.req a{display:inline-block;padding:.65rem 0}
 
 .mac,.mandos,.pie-demo{grid-column:1/-1}
 .mac{position:relative;background:var(--kibi);border:10px solid var(--tinta);border-radius:22px;height:clamp(27rem,46vw,36rem);overflow:hidden;isolation:isolate}
@@ -50,8 +52,9 @@ h1{font-size:clamp(2.9rem,7.4vw,6.6rem);line-height:.92;letter-spacing:-.045em}
 .vent.sale{transform:translateY(16rem) scale(.12);opacity:0;transition-duration:.38s;pointer-events:none}
 .tit{display:flex;align-items:center;gap:.15rem;height:2.7rem;flex:none;padding:0 .8rem 0 .35rem;background:#f3ece5;font-size:.92rem;font-weight:700}
 .tit span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-left:.5rem}
-.luz{width:2.1rem;height:2.1rem;border:0;background:none;padding:0;display:grid;place-items:center}
+.luz{position:relative;width:2.1rem;height:2.1rem;border:0;background:none;padding:0;display:grid;place-items:center}
 .luz::before{content:'×';width:1.15rem;height:1.15rem;border-radius:50%;background:var(--rojo);display:grid;place-items:center;font:700 .95rem/1 system-ui;color:#5c0d08}
+.luz::after{content:'';position:absolute;inset:-.35rem}
 .luz:hover::before{transform:scale(1.25)}
 .tit i{width:1.05rem;height:1.05rem;border-radius:50%;background:#d8cbbf;margin-right:.35rem}
 .vent textarea,.vent .hoja{flex:1;border:0;resize:none;padding:.8rem 1rem;font:inherit;font-size:1rem;background:#fff;color:inherit;width:100%;margin:0;min-height:0;overflow:hidden}
@@ -95,9 +98,10 @@ li::marker{color:var(--tinta)}
 .instalar li{counter-increment:p;display:grid;grid-template-columns:5.5rem minmax(0,1fr);row-gap:.6rem}
 .instalar li::before{content:counter(p);grid-row:1/9;font-weight:700;font-size:4.2rem;line-height:.8;color:#d8352c}
 .instalar li>*{grid-column:2}
-.orden{position:relative;background:var(--tinta);color:var(--piel);border-radius:12px;max-width:44rem}
-.orden pre{margin:0;padding:1.1rem 6.5rem 1.1rem 1.2rem;overflow-x:auto;line-height:1.7}
-.orden button{position:absolute;right:.6rem;top:.6rem;background:var(--piel);color:var(--tinta);border:0;border-radius:8px;padding:.35rem .8rem;font-size:1rem}
+.orden{background:var(--tinta);color:var(--piel);border-radius:12px;max-width:44rem}
+.orden pre{margin:0;padding:1.1rem 1.2rem;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7}
+.orden button{display:block;width:100%;min-height:2.9rem;background:var(--piel);color:var(--tinta);border:3px solid var(--tinta);border-radius:0 0 12px 12px;font-weight:700}
+.instalar summary{cursor:pointer;padding:.6rem 0;text-decoration:underline;text-underline-offset:.2em}.instalar details .orden{margin-top:.8rem}
 .orden button:focus-visible{outline-color:var(--rojo)}
 .aviso{margin:3rem auto 1.4rem;background:var(--piel);border-radius:12px;padding:1.2rem 1.4rem;max-width:var(--ancho)}
 
@@ -112,7 +116,7 @@ dl div{display:grid;grid-template-columns:minmax(0,10.5rem) 1fr;gap:1.2rem;align
 dt{font-weight:700;font-size:2.2rem;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
 dd{margin:0}
 footer{background:var(--rojo);padding:2.4rem var(--lado);display:flex;justify-content:space-between;gap:1.2rem 3rem;flex-wrap:wrap}
-footer nav{display:flex;gap:.4rem 1.4rem;flex-wrap:wrap}
+footer nav{display:flex;gap:0 1.4rem;flex-wrap:wrap}
 
 @media(max-width:760px){
   .cab nav a:nth-child(-n+3){display:none}
@@ -125,7 +129,6 @@ footer nav{display:flex;gap:.4rem 1.4rem;flex-wrap:wrap}
   thead{position:absolute;clip-path:inset(50%)}
   .instalar ol{grid-template-columns:minmax(0,1fr)}
   .instalar li{grid-template-columns:3.2rem minmax(0,1fr)}.instalar li::before{font-size:3rem}
-  .orden pre{padding-right:1.2rem;padding-top:3.4rem}
   dl div{grid-template-columns:1fr;gap:.2rem}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.vent{transition:none}}

@@ -6,7 +6,7 @@ El botón rojo puede solicitar la salida de una app completa o conservar el cier
 
 [Web del proyecto](https://alessiogonzalez.github.io/PouchKit/) · [Compilar](#compilar) · [Instalación](docs/instalacion.md) · [Pruebas y compatibilidad](docs/validacion.md)
 
-Para descargar la app compilada, abre **Actions → PouchKit** en el repositorio. Selecciona una ejecución correcta y descarga el artefacto **PouchKit-Mac**. Descomprime el artefacto y después el ZIP de la app.
+**[Descargar PouchKit-Mac.zip](https://github.com/AlessioGonzalez/PouchKit/releases/latest)** para Apple Silicon.
 
 ## Primer uso
 
