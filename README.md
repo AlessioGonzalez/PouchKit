@@ -4,7 +4,7 @@
 
 El botón rojo puede solicitar la salida de una app completa o conservar el cierre habitual de macOS. Kibi, en la barra de menús, permite pausar, excluir la app actual y editar sus reglas. **La regla inicial solicita salir de toda la aplicación.** Pulsa Mayús antes del clic para cerrar solo la ventana. PouchKit nunca fuerza el cierre.
 
-[Compilar](#compilar) · [Instalación](docs/instalacion.md) · [Pruebas y compatibilidad](docs/validacion.md)
+[Web del proyecto](https://alessiogonzalez.github.io/PouchKit/) · [Compilar](#compilar) · [Instalación](docs/instalacion.md) · [Pruebas y compatibilidad](docs/validacion.md)
 
 Para descargar la app compilada, abre **Actions → PouchKit** en el repositorio. Selecciona una ejecución correcta y descarga el artefacto **PouchKit-Mac**. Descomprime el artefacto y después el ZIP de la app.
 
