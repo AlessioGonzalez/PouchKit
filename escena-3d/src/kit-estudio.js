@@ -39,12 +39,18 @@ export function monta(lienzo, {fov = 26, crea}) {
     render.setPixelRatio(Math.min(devicePixelRatio || 1, innerWidth < 800 ? 1.5 : 2)); render.setSize(w, h, false);
     camara.aspect = w / h; camara.updateProjectionMatrix(); paso.talla?.(w, h); pinta(0);
   };
-  new ResizeObserver(talla).observe(lienzo);
+  const corta = new AbortController(), op = {signal: corta.signal, passive: true}, ro = new ResizeObserver(talla); ro.observe(lienzo);
   const mira = () => { visible = dentro && !document.hidden; if (visible) pide(); };
-  new IntersectionObserver(es => { dentro = es.at(-1).isIntersecting; mira(); }).observe(lienzo);
-  document.addEventListener('visibilitychange', mira);
-  addEventListener('pointermove', e => { puntero.x = e.clientX / innerWidth * 2 - 1; puntero.y = 1 - e.clientY / innerHeight * 2; }, {passive: true});
+  const io = new IntersectionObserver(es => { dentro = es.at(-1).isIntersecting; mira(); }); io.observe(lienzo);
+  document.addEventListener('visibilitychange', mira, op);
+  addEventListener('pointermove', e => { puntero.x = e.clientX / innerWidth * 2 - 1; puntero.y = 1 - e.clientY / innerHeight * 2; }, op);
   lienzo.addEventListener('webglcontextlost', () => { visible = false; lienzo.closest('[data-3d]')?.removeAttribute('data-listo'); });
   talla(); refresca(); lienzo.closest('[data-3d]')?.setAttribute('data-listo', '');
-  return {refresca, render};
+  // Suelta la memoria de vídeo: geometrías, materiales, texturas y el contexto entero.
+  const quita = () => {
+    visible = dentro = false; cancelAnimationFrame(raf); raf = 0; corta.abort(); ro.disconnect(); io.disconnect();
+    escena.traverse(o => { o.geometry?.dispose(); for (const m of [o.material ?? []].flat()) { Object.values(m).forEach(t => t?.isTexture && t !== escena.environment && t.dispose()); m.dispose(); } }); escena.environment.dispose();
+    render.dispose(); render.forceContextLoss();
+  };
+  return {refresca, render, talla, quita};
 }

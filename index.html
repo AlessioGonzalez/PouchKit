@@ -91,20 +91,22 @@
 </section>
 
 <section class="reglas" id="reglas">
-  <h2>Qué hace cada clic</h2>
+  <h2 id="reglas-t">Qué hace cada clic</h2>
   <table>
     <thead><tr><th scope="col">Tú haces</th><th scope="col">PouchKit hace</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Clic en el botón rojo</th><td>Pide a la app que salga, con todas sus ventanas. Si hay algo sin guardar, la app te pregunta.</td></tr>
-      <tr><th scope="row"><kbd>⇧</kbd> y clic</th><td>Nada: macOS cierra solo esa ventana. Con Control, Comando u Opción pasa lo mismo.</td></tr>
-      <tr><th scope="row">Pulsas y sueltas fuera</th><td>Nada. La salida solo se pide si sueltas en el mismo botón.</td></tr>
-      <tr><th scope="row">Clic en una app excluida</th><td>Nada. Cada app puede tener su propia regla.</td></tr>
-      <tr><th scope="row">Clic en Finder</th><td>Nada. Finder, el Dock, la barra del sistema, la pantalla de acceso y PouchKit están protegidos.</td></tr>
-      <tr><th scope="row">Clic en pausa</th><td>Nada. La pausa se mantiene aunque reinicies la app.</td></tr>
+      <tr data-mundo="rojo" data-palabra="Salir"><th scope="row">Clic en el botón rojo</th><td>Pide a la app que salga, con todas sus ventanas. Si hay algo sin guardar, la app te pregunta.</td></tr>
+      <tr data-mundo="mayus" data-palabra="Mayús"><th scope="row"><kbd>⇧</kbd> y clic</th><td>Nada: macOS cierra solo esa ventana. Con Control, Comando u Opción pasa lo mismo.</td></tr>
+      <tr data-mundo="fuera" data-palabra="Fuera"><th scope="row">Pulsas y sueltas fuera</th><td>Nada. La salida solo se pide si sueltas en el mismo botón.</td></tr>
+      <tr data-mundo="excluida" data-palabra="Excluida"><th scope="row">Clic en una app excluida</th><td>Nada. Cada app puede tener su propia regla.</td></tr>
+      <tr data-mundo="finder" data-palabra="Finder"><th scope="row">Clic en Finder</th><td>Nada. Finder, el Dock, la barra del sistema, la pantalla de acceso y PouchKit están protegidos.</td></tr>
+      <tr data-mundo="pausa" data-palabra="Pausa"><th scope="row">Clic en pausa</th><td>Nada. La pausa se mantiene aunque reinicies la app.</td></tr>
     </tbody>
   </table>
   <p class="aparte"><b>Nunca fuerza el cierre.</b> Una app puede pedirte que guardes o negarse a salir, y PouchKit lo respeta.</p>
 </section>
+<!-- Con WebGL y movimiento, la tabla pasa a ser una galería. La clase va aquí para reservar su hueco antes de pintar. -->
+<script>if(window.WebGL2RenderingContext&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.getElementById('reglas').classList.add('galeria')</script>
 
 <section class="hamster">
   <div class="kibi3d" id="kibi3d" data-3d><img src="web/kibi.svg" width="520" height="520" alt="Kibi, el hámster de PouchKit, con una tarjeta de código en las patas" loading="lazy"><canvas aria-hidden="true"></canvas></div>
