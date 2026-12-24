@@ -182,8 +182,9 @@
   textos.append(...reglas); pie.append(flecha(-1, 'Regla anterior', 'M15 5l-7 7 7 7'), lista, flecha(1, 'Regla siguiente', 'M9 5l7 7-7 7'));
   pase.append(...mundos, objeto, textos, pie); sec.querySelector('h2').after(pase);
 
+  // Abre por la fila con data-primero: el botón rojo ya sale en la portada y en el despiece.
   // La posición corre por huecos enteros sin fin; `mapa` dice qué regla ocupa cada hueco y así un salto largo es un solo paso.
-  const mod = n => (n % K + K) % K, mapa = new Map([[0, 0]]), lim = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const mod = n => (n % K + K) % K, mapa = new Map([[0, Math.max(0, filas.findIndex(f => 'primero' in f.dataset))]]), lim = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
   let N = 0, raf = 0, antes = 0, arrastre = null;
   const en = n => mapa.get(n) ?? mod(mapa.get(N) + n - N);
   const estado = {pos: 0, v: 0, vez: 0, en, mundos: filas.map(f => f.dataset.mundo)};
