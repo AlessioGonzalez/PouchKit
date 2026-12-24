@@ -156,3 +156,115 @@
   new ResizeObserver(dibuja).observe(ol); addEventListener('scroll', dibuja, {passive: true}); quieto.addEventListener('change', dibuja);
   ol.classList.add('viva');
 })();
+
+/* Galería «Qué hace cada clic». Sale de la tabla: cada fila es un mundo con su fondo, su palabra, su texto y su objeto 3D.
+   Aquí van el carrusel (un muelle), los gestos y el teclado; galeria.js solo dibuja los objetos y llega cuando hace falta. */
+(() => {
+  const sec = document.getElementById('reglas'), quieto = matchMedia('(prefers-reduced-motion:reduce)');
+  if (!sec.classList.contains('galeria')) return;
+  const prueba = document.createElement('canvas').getContext('webgl2');
+  if (!prueba) return sec.classList.remove('galeria'); // sin WebGL se queda la tabla
+  prueba.getExtension('WEBGL_lose_context')?.loseContext();
+  const filas = [...sec.querySelectorAll('tr[data-mundo]')], K = filas.length, CLARO = ['fuera', 'finder', 'pausa'];
+  const crea = (t, c, d) => { const e = document.createElement(t); if (c) e.className = c; Object.entries(d || {}).forEach(([k, v]) => e.setAttribute(k, v)); return e; };
+  const pase = crea('div', 'pase', {role: 'group', 'aria-roledescription': 'carrusel', 'aria-labelledby': 'reglas-t'}), objeto = crea('div', 'objeto', {'data-3d': '', 'aria-hidden': 'true'});
+  const textos = crea('div', 'textos'), pie = crea('div', 'sabores'), lista = crea('div', '', {role: 'tablist', 'aria-labelledby': 'reglas-t'});
+  const mundos = [], reglas = [], tabs = [];
+  filas.forEach((f, i) => {
+    const m = f.dataset.mundo, [th, td] = f.children;
+    const mundo = crea('div', 'mundo', {'data-m': m, 'aria-hidden': 'true'}), palabra = crea('span'); palabra.textContent = f.dataset.palabra; palabra.style.setProperty('--n', f.dataset.palabra.length); mundo.append(palabra);
+    const regla = crea('div', 'regla', {'data-m': m, role: 'tabpanel', id: 'regla-' + m, 'aria-labelledby': 'sabor-' + m}); regla.innerHTML = `<h3>${th.innerHTML}</h3><p>${td.innerHTML}</p>`;
+    const tab = crea('button', '', {type: 'button', role: 'tab', id: 'sabor-' + m, 'data-m': m, 'aria-controls': 'regla-' + m, 'aria-label': th.textContent, title: th.textContent}); tab.append(crea('canvas', '', {width: 1, height: 1, 'aria-hidden': 'true'}));
+    tab.onclick = () => i === en(N) ? repite() : elige(i);
+    mundos.push(mundo); reglas.push(regla); tabs.push(tab); lista.append(tab);
+  });
+  const flecha = (h, n, d) => { const b = crea('button', 'va', {type: 'button', 'aria-label': n}); b.style.setProperty('--h', h); b.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`; b.onclick = () => { textos.setAttribute('aria-live', 'polite'); elige(mod(en(N) + h), h); }; return b; };
+  textos.append(...reglas); pie.append(flecha(-1, 'Regla anterior', 'M15 5l-7 7 7 7'), lista, flecha(1, 'Regla siguiente', 'M9 5l7 7-7 7'));
+  pase.append(...mundos, objeto, textos, pie); sec.querySelector('h2').after(pase);
+
+  // La posición corre por huecos enteros sin fin; `mapa` dice qué regla ocupa cada hueco y así un salto largo es un solo paso.
+  const mod = n => (n % K + K) % K, mapa = new Map([[0, 0]]), lim = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  let N = 0, raf = 0, antes = 0, arrastre = null;
+  const en = n => mapa.get(n) ?? mod(mapa.get(N) + n - N);
+  const estado = {pos: 0, v: 0, vez: 0, en, mundos: filas.map(f => f.dataset.mundo)};
+  const repite = () => { estado.vez++; };
+  function salta(n, j) { const a = en(N); mapa.set(N, a); mapa.set(n, j); N = n; marca(); pide(); }
+  function elige(j, h) {
+    const a = en(N); if (j === a) return;
+    h ??= mod(j - a) <= K / 2 ? 1 : -1;
+    // Si por ese lado aún se ve el mundo que se marcha, se entra por el otro.
+    if (Math.abs(estado.pos - N - h) < .9 && en(N + h) !== j) h = -h;
+    salta(N + h, j);
+  }
+  function marca() {
+    const a = en(N);
+    tabs.forEach((t, i) => { t.setAttribute('aria-selected', i === a); t.tabIndex = i === a ? 0 : -1; });
+    reglas.forEach((r, i) => i === a ? r.removeAttribute('aria-hidden') : r.setAttribute('aria-hidden', 'true'));
+  }
+  function pinta() {
+    const n0 = Math.floor(estado.pos + 1e-4), p = lim(estado.pos - n0), a = en(n0), b = en(n0 + 1), W = pase.clientWidth, H = pase.clientHeight, movil = W <= 760 || W <= H;
+    const cx = W * ((movil ? .5 : .615) + (1 - p) * .72), cy = H * (movil ? .36 : .5), R = Math.hypot(W * 1.15, H) * Math.min(1, p / .74) ** 1.55;
+    mundos.forEach((m, i) => {
+      const es = i === a ? 0 : i === b && p > .002 ? 1 : -1; m.style.visibility = es < 0 ? '' : 'visible'; if (es < 0) return;
+      m.style.zIndex = es; m.style.clipPath = es ? `circle(${R}px at ${cx}px ${cy}px)` : ''; m.firstChild.style.setProperty('--x', ((es ? 1 - p : -p) * 46).toFixed(2));
+    });
+    reglas.forEach((r, i) => {
+      const o = i === a ? 1 - lim(p / .3) : i === b ? lim((p - .66) / .26) : 0; r.style.visibility = o ? 'visible' : ''; r.style.opacity = o;
+      r.style.transform = `translate(${(i === a ? -p : 1 - p) * (movil ? 90 : 170)}px,-${movil ? 0 : 50}%)`;
+    });
+    pase.classList.toggle('claro', CLARO.includes(estado.mundos[p > .5 ? b : a]));
+  }
+  function cuadro(ahora) {
+    raf = 0; const dt = Math.min(.04, (ahora - antes) / 1000 || .016); antes = ahora;
+    if (!arrastre?.va) {
+      for (let i = 0; i < 4; i++) { estado.v += ((N - estado.pos) * 40 - estado.v * 9.6) * dt / 4; estado.pos += estado.v * dt / 4; }
+      if (Math.abs(N - estado.pos) < .0012 && Math.abs(estado.v) < .01) { estado.pos = N; estado.v = 0; const a = en(N); mapa.clear(); mapa.set(N, a); antes = 0; return pinta(); }
+    }
+    pinta(); if (!arrastre?.va) pide();
+  }
+  const pide = () => { if (!raf) raf = requestAnimationFrame(cuadro); };
+
+  // Arrastre: el objeto va pegado al dedo y al soltar conserva la velocidad.
+  pase.addEventListener('pointerdown', e => {
+    if (e.button || e.target.closest('button') || e.pointerType === 'mouse' && e.target.closest('.regla h3,.regla p')) return;
+    arrastre = {x: e.clientX, y: e.clientY, p0: estado.pos, id: e.pointerId, t: e.timeStamp, ux: e.clientX, v: 0};
+  });
+  pase.addEventListener('pointermove', e => {
+    const d = arrastre; if (!d || e.pointerId !== d.id) return; const dx = e.clientX - d.x, paso = Math.min(pase.clientWidth * .62, 760);
+    if (!d.va) { if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(e.clientY - d.y)) return; d.va = true; d.x = e.clientX; d.ux = e.clientX; d.p0 = estado.pos; pase.setPointerCapture(d.id); pase.classList.add('tira'); textos.setAttribute('aria-live', 'polite'); return; }
+    const dt = Math.max(1, e.timeStamp - d.t) / 1000; d.v = d.v * .6 - (e.clientX - d.ux) / paso / dt * .4; d.ux = e.clientX; d.t = e.timeStamp;
+    estado.pos = lim(d.p0 - dx / paso, N - 1, N + 1); estado.v = lim(d.v, -6, 6); pide();
+  });
+  const suelta = e => {
+    const d = arrastre; if (!d || e.pointerId !== d.id) return; arrastre = null; pase.classList.remove('tira');
+    if (d.va) { if (e.timeStamp - d.t > 90) estado.v = 0; const f = estado.pos + estado.v * .16 - N, n = f > .28 ? 1 : f < -.28 ? -1 : 0; antes = 0; n ? salta(N + n, en(N + n)) : pide(); }
+    else if (e.type === 'pointerup' && !e.target.closest('.regla h3,.regla p')) repite(); // un toque repite el gesto del objeto
+  };
+  pase.addEventListener('pointerup', suelta); pase.addEventListener('pointercancel', suelta);
+  // Dos dedos en horizontal sobre el trackpad: un paso por gesto.
+  let rueda = 0, ultima = 0, usada = false;
+  pase.addEventListener('wheel', e => {
+    if (Math.abs(e.deltaX) < Math.abs(e.deltaY) * 1.4 || e.shiftKey) return; e.preventDefault();
+    if (e.timeStamp - ultima > 140) { rueda = 0; usada = false; } ultima = e.timeStamp; rueda += e.deltaX;
+    if (!usada && Math.abs(rueda) > 50) { usada = true; textos.setAttribute('aria-live', 'polite'); elige(mod(en(N) + Math.sign(rueda)), Math.sign(rueda)); }
+  }, {passive: false});
+  pase.addEventListener('keydown', e => {
+    const h = {ArrowRight: 1, ArrowLeft: -1}[e.key], j = h ? mod(en(N) + h) : e.key === 'Home' ? 0 : e.key === 'End' ? K - 1 : -1;
+    if (j < 0 || e.metaKey || e.ctrlKey || e.altKey) return; e.preventDefault();
+    const lector = lista.contains(e.target); textos.setAttribute('aria-live', lector ? 'off' : 'polite'); elige(j, h); if (lector) tabs[j].focus();
+  });
+  lista.addEventListener('pointerdown', () => textos.setAttribute('aria-live', 'off'));
+
+  new ResizeObserver(pinta).observe(pase); marca(); pinta();
+  // La escena llega al acercarse y suelta su contexto lejos. Si falla, vuelve la tabla.
+  let escena = null, pidiendo = false, cerca = false;
+  const tabla = () => { sec.classList.remove('galeria'); pase.remove(); io.disconnect(); lejos.disconnect(); escena?.quita(); escena = null; };
+  const trae = async () => {
+    if (!cerca || escena || pidiendo) return; pidiendo = true;
+    try { const m = await import('./galeria.js'), e = await m.monta(sec, estado); if (!e) tabla(); else if (cerca) escena = e; else e.quita(); } catch (e) { console.warn('Galería: se queda la tabla', e); tabla(); }
+    pidiendo = false;
+  };
+  const io = new IntersectionObserver(([x]) => { cerca = x.isIntersecting; trae(); }, {rootMargin: '70% 0px'}), lejos = new IntersectionObserver(([x]) => { if (!x.isIntersecting && escena) { escena.quita(); escena = null; } }, {rootMargin: '150% 0px'});
+  io.observe(pase); lejos.observe(pase);
+  quieto.addEventListener('change', () => quieto.matches && pase.isConnected && tabla());
+})();

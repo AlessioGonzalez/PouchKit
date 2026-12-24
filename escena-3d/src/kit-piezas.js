@@ -13,7 +13,7 @@ function cepillado() {
   const t = textura(T, 4, 512, (g, w, h) => { let s = 7; for (let y = 0; y < h; y++) { s = s * 16807 % 2147483647; const v = 150 + s % 105; g.fillStyle = `rgb(${v},${v},${v})`; g.fillRect(0, y, w, 1); } });
   t.colorSpace = T.NoColorSpace; return t;
 }
-let grano; const metal = (color, roughness = .34, extra) => new T.MeshPhysicalMaterial({color, metalness: 1, roughness, roughnessMap: grano ||= cepillado(), ...extra});
+let grano; export const metal = (color, roughness = .34, extra) => new T.MeshPhysicalMaterial({color, metalness: 1, roughness, roughnessMap: grano ||= cepillado(), ...extra});
 
 // Aro de aluminio anodizado, biselado.
 export function aro() {
@@ -69,7 +69,7 @@ export function base() {
 
 // ---------- Ventanas ----------
 export const ANCHO = 2.4, ALTO = 1.65;
-function redondo(w, h, r) {
+export function redondo(w, h, r) {
   const s = new T.Shape(), a = w / 2, b = h / 2;
   s.moveTo(-a + r, -b); s.lineTo(a - r, -b); s.quadraticCurveTo(a, -b, a, -b + r); s.lineTo(a, b - r); s.quadraticCurveTo(a, b, a - r, b); s.lineTo(-a + r, b); s.quadraticCurveTo(-a, b, -a, b - r); s.lineTo(-a, -b + r); s.quadraticCurveTo(-a, -b, -a + r, -b);
   return s;

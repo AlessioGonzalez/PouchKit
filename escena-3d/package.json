@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "esbuild src/kit.js --bundle --minify --format=esm --target=es2022 --legal-comments=inline --outfile=../web/escena.js && esbuild src/familia-escena.js --bundle --minify --format=esm --target=es2022 --legal-comments=inline --outfile=../web/familia-escena.js && esbuild src/familia.js --minify --format=esm --target=es2022 --legal-comments=inline --outfile=../web/familia.js"
+    "build": "node -e \"const f=require('fs');for(const n of f.readdirSync('../web'))if(/^trozo-.*[.]js$/.test(n))f.unlinkSync('../web/'+n)\" && esbuild escena=src/kit.js familia-escena=src/familia-escena.js galeria=src/galeria.js --bundle --splitting --minify --format=esm --target=es2022 --legal-comments=inline --chunk-names=trozo-[hash] --outdir=../web && esbuild src/familia.js --minify --format=esm --target=es2022 --legal-comments=inline --outfile=../web/familia.js"
   },
   "dependencies": {
     "three": "0.188.0"
