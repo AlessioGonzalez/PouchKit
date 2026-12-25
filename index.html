@@ -4,186 +4,114 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PouchKit: el botón rojo sale de la app en tu Mac</title>
-<meta name="description" content="Utilidad para la barra de menús de macOS. Un clic en el botón rojo sale de toda la app y Mayús + clic cierra solo esa ventana. Código abierto, sin red.">
-<meta name="theme-color" content="#FF5F57">
+<meta name="description" content="Utilidad para la barra de menús de macOS. Un clic en el botón rojo le pide a la app que salga. Mayús + clic cierra solo esa ventana. Código abierto, sin red.">
+<meta name="theme-color" content="#08090b">
 <link rel="canonical" href="https://alessiogonzalez.github.io/PouchKit/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
-<meta property="og:title" content="PouchKit: el botón rojo sale de la app">
-<meta property="og:description" content="Un clic en el botón rojo sale de toda la app. Mayús + clic cierra solo esa ventana.">
+<meta property="og:title" content="PouchKit: el botón rojo sale de la app en tu Mac">
+<meta property="og:description" content="Utilidad para la barra de menús de macOS. Un clic en el botón rojo le pide a la app que salga. Mayús + clic cierra solo esa ventana. Código abierto, sin red.">
 <meta property="og:url" content="https://alessiogonzalez.github.io/PouchKit/">
-<meta property="og:image" content="https://alessiogonzalez.github.io/PouchKit/web/og.jpg">
+<meta property="og:image" content="https://alessiogonzalez.github.io/PouchKit/web/pagina/compartir.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="El hámster Kibi junto al botón rojo de una ventana de Mac">
+<meta property="og:image:alt" content="Módulo de aluminio negro con un botón rojo lacado">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/svg+xml" href="web/logo.svg">
-<link rel="preload" href="web/BricolageGrotesque-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="web/kit.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"PouchKit","applicationCategory":"UtilitiesApplication","operatingSystem":"macOS 13","softwareVersion":"2.0.0","downloadUrl":"https://github.com/AlessioGonzalez/PouchKit/releases/latest/download/PouchKit-Mac.zip","description":"Utilidad para la barra de menús: el botón rojo sale de toda la app y Mayús + clic cierra solo esa ventana.","license":"https://opensource.org/license/mit","url":"https://alessiogonzalez.github.io/PouchKit/","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Person","name":"Alessio Gonzalez"}}</script>
-<link rel="stylesheet" href="web/familia.css">
+<link rel="icon" href="web/pagina/pouch-icono.svg">
+<link rel="stylesheet" href="web/pagina/pagina.css">
+<noscript><style>.muestra,.copia,.universo{display:none!important}</style></noscript>
 </head>
-<body>
+<body data-producto="kit">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
-<header class="cab">
-  <a class="marca" href="#contenido"><img src="web/logo.svg" width="48" height="48" alt="">PouchKit</a>
-  <nav aria-label="Principal"><a href="#reglas">Reglas</a><a href="#instalar">Instalar</a><a href="#pruebas">Pruebas</a><a href="https://github.com/AlessioGonzalez/PouchKit">Código</a></nav>
-</header>
-
+<header class="cab"><a class="marca" href="./"><img src="web/pagina/pouch-blanco.svg" alt="" width="32" height="32">PouchKit</a>
+<nav aria-label="Principal"><a href="#video">Vídeo</a><a href="#clics">Clics</a><a href="#permiso">Permiso</a><a href="#pruebas">Pruebas</a><a class="fijo" href="#instalar">Instalar</a></nav></header>
 <main id="contenido">
-<section class="portada">
-  <h1>El botón rojo sale de la app.</h1>
-  <div class="escena" id="escena" data-3d>
-    <canvas aria-hidden="true"></canvas>
-    <button id="pulsa" type="button" aria-label="Pulsar el botón rojo gigante" aria-describedby="dice3d" hidden></button>
-  </div>
-  <div class="entrada">
-    <div>
-    <p class="dice3d" id="dice3d" role="status">Púlsalo. Con Mayús, se cierra solo una ventana.</p>
-    <p>En macOS, cerrar la ventana deja la app abierta. Con PouchKit, un clic en el botón rojo le pide a la app que salga.</p>
-    </div>
-    <div class="baja"><a class="boton" href="https://github.com/AlessioGonzalez/PouchKit/releases/latest/download/PouchKit-Mac.zip">Descargar para Mac</a>
-    <p class="req">Para Apple Silicon. <a href="#instalar">Antes de abrirla</a></p></div>
-  </div>
-</section>
+<div class="hero" style="--pos:92%"><picture><img src="web/pagina/kit-hero.webp" alt="Botón rojo lacado con un aro de metal pulido en una placa de aluminio negro" width="2000" height="1250" fetchpriority="high"></picture>
+<div class="titular"><h1>Cierras la ventana. La app sigue ahí.</h1><p class="entrada">Con PouchKit, el botón rojo le pide a la app que salga. Mayús&nbsp;+&nbsp;clic cierra solo esa ventana.</p><p class="acciones"><a class="boton" href="#instalar">Instalar PouchKit</a><a href="https://github.com/AlessioGonzalez/PouchKit">Código en GitHub</a></p></div></div>
+<section class="pase" id="video" aria-labelledby="t-video"><div class="caja"><div><h2 id="t-video">PouchKit, en 38 segundos</h2><p class="entrada">Sin voz. Los textos se leen en pantalla y la música es opcional.</p></div>
+<video controls playsinline preload="none" width="1920" height="1080" poster="web/pagina/kit-video.webp" aria-label="Vídeo explicativo de PouchKit, sin voz"><source src="web/pagina/kit-video.mp4" type="video/mp4"></video>
+<details><summary>Leer el vídeo</summary><ol><li>En el Mac cierras una ventana y la app sigue abierta.</li><li>El botón rojo de macOS solo cierra la ventana. El punto del Dock indica que la app sigue abierta.</li><li>Con PouchKit, el botón rojo le pide a la app que salga.</li><li>La app sale con todas sus ventanas. Si hay algo sin guardar, la app te pregunta.</li><li>Con Mayúsculas y clic se cierra solo esa ventana, como siempre.</li><li>Finder, el Dock, la barra del sistema y la pantalla de acceso están protegidos.</li><li>Sus reglas se probaron con 597.870 secuencias simuladas, sin discrepancias.</li></ol></details></div></section>
+<section class="claro" id="clics"><div class="caja">
+  <h2>Qué hace cada clic</h2>
+  <table><thead><tr><th scope="col">Tú haces</th><th scope="col">PouchKit hace</th></tr></thead><tbody>
+    <tr><th scope="row">Clic en el botón rojo</th><td>Pide a la app que salga, con todas sus ventanas. Si hay algo sin guardar, la app te pregunta.</td></tr>
+    <tr><th scope="row">Mayús y clic</th><td>Nada: macOS cierra solo esa ventana. Con Control, Comando u Opción pasa lo mismo.</td></tr>
+    <tr><th scope="row">Pulsas y sueltas fuera</th><td>Nada. La salida solo se pide si sueltas en el mismo botón.</td></tr>
+    <tr><th scope="row">Clic en una app excluida</th><td>Nada. Cada app puede tener su propia regla.</td></tr>
+    <tr><th scope="row">Clic en Finder</th><td>Nada. Finder, el Dock, la barra del sistema, la pantalla de acceso y PouchKit están protegidos.</td></tr>
+    <tr><th scope="row">Clic en pausa</th><td>Nada. La pausa se mantiene aunque reinicies la app.</td></tr>
+  </tbody></table>
+</div></section>
 
-<section class="prueba" id="prueba">
-  <h2>Pruébalo en este escritorio</h2>
-  <div class="mac" id="mac" aria-label="Simulación de un escritorio de Mac" role="group">
-    <div class="barra">
-      <b id="delante">TextEdit</b>
-      <span class="hueco"></span>
-      <button id="kibi" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="menu"><img src="web/kibi.svg" width="24" height="24" alt="Menú de PouchKit"><i id="aviso" hidden aria-hidden="true"></i></button>
-      <div class="menu" id="menu" hidden>
-        <p id="m-estado">PouchKit · Activo</p>
-        <button type="button" id="m-pausa">Pausar</button>
-        <hr>
-        <p id="m-app"></p><p id="m-motivo"></p>
-        <button type="button" id="m-excluir"></button>
-        <hr>
-        <p>⇧ Clic para cerrar solo la ventana</p>
-      </div>
-    </div>
-    <div class="mesa" id="mesa"></div>
-    <div class="dock" id="dock" role="group" aria-label="Dock"></div>
-  </div>
-  <div class="mandos">
-    <p id="dice" role="status">Pulsa el botón rojo de cualquier ventana.</p>
-    <button class="tecla" id="mayus" type="button" aria-pressed="false">⇧ Mayús</button>
-    <button class="llano" id="otra" type="button">Abrir todo otra vez</button>
-  </div>
-  <p class="pie-demo">Simulación en el navegador con las mismas reglas que la app. No toca tu Mac.</p>
-</section>
-
-<section class="decide" id="decide" data-3d aria-labelledby="decide-t">
-  <div class="fijo">
-    <div class="texto">
-      <h2 id="decide-t">Qué mira antes de salir</h2>
-      <ol>
-        <li><h3>Ninguna tecla pulsada</h3><p>Con Mayús, Control, Comando u Opción, PouchKit no interviene y macOS cierra la ventana.</p></li>
-        <li><h3>Es el botón de cerrar</h3><p>Usa Accesibilidad para confirmar que es el botón rojo de una ventana estándar.</p></li>
-        <li><h3>Ni pausa ni protegida</h3><p>En pausa, o en Finder, Dock, la barra del sistema, la pantalla de acceso y PouchKit, el cierre es el habitual.</p></li>
-        <li><h3>La regla de esa app</h3><p>La suya si la tiene y, si no, la general. De fábrica, salir de la app.</p></li>
-        <li><h3>Sueltas en el mismo botón</h3><p>Solo entonces pide a la app que salga. Nunca fuerza: puede preguntarte o negarse.</p></li>
-      </ol>
-    </div>
-    <div class="despiece"><canvas aria-hidden="true"></canvas></div>
-  </div>
-</section>
-
-<section class="reglas" id="reglas">
-  <h2 id="reglas-t">Qué hace cada clic</h2>
-  <table>
-    <thead><tr><th scope="col">Tú haces</th><th scope="col">PouchKit hace</th></tr></thead>
-    <tbody>
-      <tr data-mundo="rojo" data-palabra="Salir"><th scope="row">Clic en el botón rojo</th><td>Pide a la app que salga, con todas sus ventanas. Si hay algo sin guardar, la app te pregunta.</td></tr>
-      <tr data-mundo="mayus" data-primero data-palabra="Mayús"><th scope="row"><kbd>⇧</kbd> y clic</th><td>Nada: macOS cierra solo esa ventana. Con Control, Comando u Opción pasa lo mismo.</td></tr>
-      <tr data-mundo="fuera" data-palabra="Fuera"><th scope="row">Pulsas y sueltas fuera</th><td>Nada. La salida solo se pide si sueltas en el mismo botón.</td></tr>
-      <tr data-mundo="excluida" data-palabra="Excluida"><th scope="row">Clic en una app excluida</th><td>Nada. Cada app puede tener su propia regla.</td></tr>
-      <tr data-mundo="finder" data-palabra="Finder"><th scope="row">Clic en Finder</th><td>Nada. Finder, el Dock, la barra del sistema, la pantalla de acceso y PouchKit están protegidos.</td></tr>
-      <tr data-mundo="pausa" data-palabra="Pausa"><th scope="row">Clic en pausa</th><td>Nada. La pausa se mantiene aunque reinicies la app.</td></tr>
-    </tbody>
-  </table>
-  <p class="aparte"><b>Nunca fuerza el cierre.</b> Una app puede pedirte que guardes o negarse a salir, y PouchKit lo respeta.</p>
-</section>
-<!-- Con WebGL y movimiento, la tabla pasa a ser una galería. La clase va aquí para reservar su hueco antes de pintar. -->
-<script>if(window.WebGL2RenderingContext&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.getElementById('reglas').classList.add('galeria')</script>
-
-<section class="hamster">
-  <div class="kibi3d" id="kibi3d" data-3d><img src="web/kibi.svg" width="520" height="520" alt="Kibi, el hámster de PouchKit, con una tarjeta de código en las patas" loading="lazy"><canvas aria-hidden="true"></canvas></div>
+<section id="permiso"><div class="caja partida">
   <div>
-    <h2>Kibi vive en la barra de menús</h2>
-    <p>Desde su menú pausas PouchKit, excluyes la app que tienes delante o cambias su regla. Si está en pausa o sin conexión, lo avisa con una marca a su derecha.</p>
-    <h3>Lo que no hace</h3>
-    <ul>
+    <h2>Lo que no hace</h2>
+    <ul class="lista">
       <li>No usa la red.</li>
       <li>No guarda títulos, documentos ni posiciones del ratón.</li>
       <li>No aplica reglas importadas sin avisar: entran en pausa y conserva una copia de las anteriores.</li>
     </ul>
-    <h3>Lo que sí necesita</h3>
-    <p>El permiso de Accesibilidad de macOS. Permite inspeccionar los controles de otras apps, así que dáselo solo a una copia en la que confíes.</p>
   </div>
-</section>
+  <div>
+    <h2>Lo que sí necesita</h2>
+    <p class="entrada">El permiso de Accesibilidad de macOS.</p>
+    <p>Permite inspeccionar los controles de otras apps. Es un permiso amplio, así que dáselo solo a una copia en la que confíes. Puedes leer el código o compilarla tú.</p>
+    <p>Desde su menú en la barra pausas PouchKit, excluyes la app que tienes delante o cambias su regla.</p>
+  </div>
+</div></section>
 
-<section class="instalar" id="instalar">
-  <h2>Instálalo en cuatro pasos</h2>
-  <p class="intro">Necesitas un Mac con Apple Silicon. El mínimo declarado es macOS 13.</p>
-  <ol>
-    <li><h3>Descarga y descomprime</h3><p><a class="boton" href="https://github.com/AlessioGonzalez/PouchKit/releases/latest/download/PouchKit-Mac.zip">Descargar la 2.0</a></p>
-      <details><summary>Prefiero compilarla yo</summary><p>Necesitas Swift 6 y las herramientas de Xcode. La app queda en <code>build/PouchKit.app</code>.</p>
-      <div class="orden"><pre><code id="orden">git clone https://github.com/AlessioGonzalez/PouchKit.git
-cd PouchKit
-bash build.sh</code></pre><button type="button" id="copiar">Copiar</button></div></details></li>
-    <li><h3>Muévela a Aplicaciones</h3><p>Arrastra <b>PouchKit.app</b> a la carpeta Aplicaciones y ábrela desde ahí. Si tienes una versión anterior abierta, sal de ella antes.</p></li>
-    <li><h3>Elige la regla antes de dar permiso</h3><p>La regla inicial sale de toda la app. Para probar con una sola, elige «Mantener el cierre habitual» y añade esa app como excepción.</p></li>
-    <li><h3>Autoriza Accesibilidad</h3><p>Está en Ajustes del Sistema, Privacidad y seguridad, Accesibilidad. Haz la primera prueba con documentos vacíos.</p></li>
-  </ol>
-  <p class="aviso"><b>Sin notarizar.</b> La app lleva firma local, no de Apple. Si macOS la bloquea, compílala tú o mira cómo <a href="https://support.apple.com/es-es/guide/mac-help/mh40616/mac">abrir apps de desarrolladores no identificados</a>. No desactives Gatekeeper.</p>
-  <p><a href="https://github.com/AlessioGonzalez/PouchKit/blob/main/docs/instalacion.md">Guía completa: reglas, copias y vuelta atrás</a></p>
-</section>
-
-<section class="pruebas" id="pruebas">
+<section class="grafito" id="pruebas"><div class="caja">
   <h2>Es una candidata de prueba</h2>
-  <p class="intro">La versión 2.0 pasa todas sus pruebas automáticas. Falta comprobarla a mano en más equipos.</p>
-  <div class="dos">
-    <div><h3>Comprobado</h3>
+  <p class="entrada">La versión 2.0 pasa todas sus pruebas automáticas. Falta comprobarla a mano en más equipos.</p>
+  <div class="pruebas">
+    <div>
+      <h3>Comprobado</h3>
       <dl>
         <div><dt>597.870</dt><dd>trazas con cambios de modo y cancelaciones, sin discrepancias</dd></div>
         <div><dt>132.858</dt><dd>secuencias de clic en modo fijo, idénticas a la referencia</dd></div>
         <div><dt>922</dt><dd>comprobaciones de reglas, copias y estadísticas</dd></div>
         <div><dt>40</dt><dd>comprobaciones de filtros y gestos</dd></div>
       </dl>
-      <p>Son pruebas del código, con secuencias simuladas.</p></div>
-    <div><h3>Pendiente</h3>
-      <ul>
+      <p class="nota">Son pruebas del código, con secuencias simuladas.</p>
+    </div>
+    <div>
+      <h3>Pendiente</h3>
+      <ul class="lista">
         <li>Clic físico con TextEdit y una segunda app.</li>
         <li>VoiceOver y manejo completo con teclado.</li>
         <li>Varios escritorios, pantalla completa y uso prolongado.</li>
         <li>Firma Developer ID y notarización.</li>
       </ul>
-      <p>El modo «Última ventana», que solo sale al cerrar la última, es experimental y funciona únicamente en TextEdit.</p></div>
+      <p class="nota">El modo «Última ventana», que solo sale al cerrar la última, es experimental y funciona únicamente en TextEdit.</p>
+    </div>
   </div>
-  <p><a href="https://github.com/AlessioGonzalez/PouchKit/blob/main/docs/validacion.md">Matriz de validación completa</a></p>
-</section>
-<section class="familia" data-actual="kit" aria-labelledby="familia-titulo">
-<h2 class="familia-titulo" id="familia-titulo"><span>Cuatro cartas,</span> <span>una casa</span></h2>
-<ul class="familia-mano">
-<li><a class="familia-carta" data-web="cerebro" href="https://alessiogonzalez.github.io/PouchCerebro/"><span class="familia-naipe"><svg viewBox="0 0 400 560" aria-hidden="true" focusable="false"><path d="M58 22h284a36 36 0 0 0 36 36v444a36 36 0 0 0-36 36H58a36 36 0 0 0-36-36V58a36 36 0 0 0 36-36z" stroke-width="1.6"/><path d="M172 232h56a10 10 0 0 1 10 10v104a18 18 0 0 1-18 18h-40a18 18 0 0 1-18-18V242a10 10 0 0 1 10-10z" stroke-width="4"/><path d="M177 232v-40a5 5 0 0 1 5-5h36a5 5 0 0 1 5 5v40" stroke-width="3.4"/><path d="M187 200h9v13h-9zM204 200h9v13h-9z" stroke-width="2"/><path d="M172 248h56M174 344h52" stroke-width="1.2"/><path d="M186 298a14 14 0 1 0 28 0a14 14 0 1 0 -28 0z" stroke-width="2"/><path d="M196 298a4 4 0 1 0 8 0a4 4 0 1 0 -8 0z" stroke-width="4"/><path d="M64.9 338.3A148 52 -24.064227395494573 1 0 335.1 217.7A148 52 -24.064227395494573 1 0 64.9 338.3" stroke-width="1.8"/><path d="M77.9 190.8A150 46 35.523383298111035 1 0 322.1 365.2A150 46 35.523383298111035 1 0 77.9 190.8" stroke-width="1.4"/><path d="M82.6 266.2A118 40 5.729577951308232 1 0 317.4 289.8A118 40 5.729577951308232 1 0 82.6 266.2" stroke-width="1"/><path d="M328 222a8 8 0 1 0 16 0a8 8 0 1 0 -16 0z" stroke-width="3"/><path d="M67 214a5 5 0 1 0 10 0a5 5 0 1 0 -10 0z" stroke-width="3"/><path d="M314 372a4 4 0 1 0 8 0a4 4 0 1 0 -8 0z" stroke-width="3"/><path d="M83 352a9 9 0 1 0 18 0a9 9 0 1 0 -18 0z" stroke-width="2.4"/><path d="M96 132q1.68 12.32 14 14q-12.32 1.68 -14 14q-1.68 -12.32 -14 -14q12.32 -1.68 14 -14zM312 131q1.08 7.92 9 9q-7.92 1.08 -9 9q-1.08 -7.92 -9 -9q7.92 -1.08 9 -9zM130 422q0.96 7.04 8 8q-7.04 0.96 -8 8q-0.96 -7.04 -8 -8q7.04 -0.96 8 -8zM282 407q1.56 11.44 13 13q-11.44 1.56 -13 13q-1.56 -11.44 -13 -13q11.44 -1.56 13 -13zM56 290q0.72 5.28 6 6q-5.28 0.72 -6 6q-0.72 -5.28 -6 -6q5.28 -0.72 6 -6z" stroke-width="1.8"/><path d="M96 146L150 128L232 140L312 140M130 430L204 452L282 420" stroke-width="0.9"/><text transform="translate(55 56) rotate(90)">Cerebro</text><text transform="translate(345 504) rotate(-90)">Cerebro</text></svg></span><span class="familia-nombre">PouchCerebro</span> <span class="familia-frase">Tu Obsidian en un USB, con las notas como universo 3D.</span></a></li>
-<li><a class="familia-carta" data-web="kit" href="https://alessiogonzalez.github.io/PouchKit/"><span class="familia-naipe"><svg viewBox="0 0 400 560" aria-hidden="true" focusable="false"><path d="M58 22h284a36 36 0 0 0 36 36v444a36 36 0 0 0-36 36H58a36 36 0 0 0-36-36V58a36 36 0 0 0 36-36z" stroke-width="1.6"/><path d="M88 300a112 46 0 1 0 224 0a112 46 0 1 0 -224 0z" stroke-width="3.4"/><path d="M88 300v34c0 25 50 46 112 46s112-21 112-46v-34" stroke-width="3.4"/><path d="M122 270a78 32 0 1 0 156 0a78 32 0 1 0 -156 0z" stroke-width="3.4"/><path d="M122 270v24c0 18 35 32 78 32s78-14 78-32v-24" stroke-width="2.4"/><path d="M146 266a54 21 0 1 0 108 0a54 21 0 1 0 -108 0z" stroke-width="1.4"/><path d="M96 318v26M112 330v30M132 340v30M156 347v30M244 347v30M268 340v30M288 330v30M304 318v26" stroke-width="1"/><path d="M105.2 247.0L51.8 238.5M109.1 231.0L78.5 220.5M115.8 215.9L68.4 190.0M124.9 202.2L99.6 182.0M136.2 190.2L100.4 149.9M149.5 180.4L132.4 152.8M164.2 172.9L144.0 122.8M179.9 168.1L173.1 136.4M196.3 166.1L194.2 112.1M212.7 166.8L217.0 134.7M228.8 170.4L245.0 118.9M244.1 176.7L258.9 147.9M258.0 185.5L290.6 142.5M270.2 196.5L293.9 174.5M280.4 209.5L325.6 180.0M288.2 224.0L317.9 211.2M293.4 239.7L345.9 227.1" stroke-width="2.2"/><path d="M180 254l40 24M220 254l-40 24" stroke-width="5"/><path d="M88 420h224M118 434h164M150 448h100" stroke-width="1.2"/><text transform="translate(55 56) rotate(90)">Kit</text><text transform="translate(345 504) rotate(-90)">Kit</text></svg></span><span class="familia-nombre">PouchKit</span> <span class="familia-frase">Un clic en el botón rojo sale de toda la app.</span></a></li>
-<li><a class="familia-carta" data-web="brisa" href="https://alessiogonzalez.github.io/PouchBrisa/"><span class="familia-naipe"><svg viewBox="0 0 400 560" aria-hidden="true" focusable="false"><path d="M58 22h284a36 36 0 0 0 36 36v444a36 36 0 0 0-36 36H58a36 36 0 0 0-36-36V58a36 36 0 0 0 36-36z" stroke-width="1.6"/><path d="M70 232h170c34 0 46-22 40-40-7-22-42-24-50-2-4 12 6 22 17 18" stroke-width="4"/><path d="M84 250h178c46 0 70 24 62 52-9 30-52 30-60 4-5-17 10-30 24-23" stroke-width="4"/><path d="M70 268h120c28 0 40 20 32 36-9 17-34 13-34-4" stroke-width="3"/><path d="M92 214h112M104 196h70M96 286h66M110 304h48M76 322h98c24 0 36 14 32 30-6 20-34 20-36 0" stroke-width="1.8"/><path d="M150 392c20-30 60-6 100-28l-8 26 22 10c-42 22-78-6-106 20z" stroke-width="3"/><path d="M164 396c18-14 48 0 74-14M172 408c20-10 44 2 68-6" stroke-width="1.1"/><path d="M122 150q10 6 8 20q-12-8-8-20zM296 356q14 0 20 12q-16 4-20-12zM298 142q4 12-6 20q-6-12 6-20z" stroke-width="2"/><text transform="translate(55 56) rotate(90)">Brisa</text><text transform="translate(345 504) rotate(-90)">Brisa</text></svg></span><span class="familia-nombre">PouchBrisa</span> <span class="familia-frase">Limpia tu Mac, solo lo que tú marques.</span></a></li>
-<li><a class="familia-carta" data-web="voz" href="https://alessiogonzalez.github.io/pouchvoice/"><span class="familia-naipe"><svg viewBox="0 0 400 560" aria-hidden="true" focusable="false"><path d="M58 22h284a36 36 0 0 0 36 36v444a36 36 0 0 0-36 36H58a36 36 0 0 0-36-36V58a36 36 0 0 0 36-36z" stroke-width="1.6"/><path d="M144 280a56 56 0 1 0 112 0a56 56 0 1 0 -112 0z" stroke-width="3.4"/><path d="M154 280a46 46 0 1 0 92 0a46 46 0 1 0 -92 0z" stroke-width="1"/><path d="M186 262v36M200 248v64M214 264v32" stroke-width="6"/><path d="M270.0 280.0L318.0 280.0M269.7 286.1L298.4 288.6M268.9 292.2L316.2 300.5M267.6 298.1L295.4 305.6M265.8 303.9L310.9 320.4M263.4 309.6L289.5 321.8M260.6 315.0L302.2 339.0M257.3 320.2L280.9 336.7M253.6 325.0L290.4 355.8M249.5 329.5L269.9 349.9M245.0 333.6L275.8 370.4M240.2 337.3L256.7 360.9M235.0 340.6L259.0 382.2M229.6 343.4L241.8 369.5M223.9 345.8L240.4 390.9M218.1 347.6L225.6 375.4M212.2 348.9L220.5 396.2M206.1 349.7L208.6 378.4M200.0 350.0L200.0 398.0M193.9 349.7L191.4 378.4M187.8 348.9L179.5 396.2M181.9 347.6L174.4 375.4M176.1 345.8L159.6 390.9M170.4 343.4L158.2 369.5M165.0 340.6L141.0 382.2M159.8 337.3L143.3 360.9M155.0 333.6L124.2 370.4M150.5 329.5L130.1 349.9M146.4 325.0L109.6 355.8M142.7 320.2L119.1 336.7M139.4 315.0L97.8 339.0M136.6 309.6L110.5 321.8M134.2 303.9L89.1 320.4M132.4 298.1L104.6 305.6M131.1 292.2L83.8 300.5M130.3 286.1L101.6 288.6M130.0 280.0L82.0 280.0M130.3 273.9L101.6 271.4M131.1 267.8L83.8 259.5M132.4 261.9L104.6 254.4M134.2 256.1L89.1 239.6M136.6 250.4L110.5 238.2M139.4 245.0L97.8 221.0M142.7 239.8L119.1 223.3M146.4 235.0L109.6 204.2M150.5 230.5L130.1 210.1M155.0 226.4L124.2 189.6M159.8 222.7L143.3 199.1M165.0 219.4L141.0 177.8M170.4 216.6L158.2 190.5M176.1 214.2L159.6 169.1M181.9 212.4L174.4 184.6M187.8 211.1L179.5 163.8M193.9 210.3L191.4 181.6M200.0 210.0L200.0 162.0M206.1 210.3L208.6 181.6M212.2 211.1L220.5 163.8M218.1 212.4L225.6 184.6M223.9 214.2L240.4 169.1M229.6 216.6L241.8 190.5M235.0 219.4L259.0 177.8M240.2 222.7L256.7 199.1M245.0 226.4L275.8 189.6M249.5 230.5L269.9 210.1M253.6 235.0L290.4 204.2M257.3 239.8L280.9 223.3M260.6 245.0L302.2 221.0M263.4 250.4L289.5 238.2M265.8 256.1L310.9 239.6M267.6 261.9L295.4 254.4M268.9 267.8L316.2 259.5M269.7 273.9L298.4 271.4" stroke-width="1.8"/><path d="M70 280a130 130 0 1 0 260 0a130 130 0 1 0 -260 0z" stroke-width="1.2"/><path d="M60 280a140 140 0 1 0 280 0a140 140 0 1 0 -280 0z" stroke-width="3"/><path d="M60 280c8-40 8-40 16 0s8 40 16 0M308 280c8-40 8-40 16 0s8 40 16 0" stroke-width="2.4"/><path d="M110 440q22-18 45 0t45 0t45 0t45 0" stroke-width="2"/><path d="M130 456q17-12 35 0t35 0t35 0t35 0" stroke-width="1"/><text transform="translate(55 56) rotate(90)">Voz</text><text transform="translate(345 504) rotate(-90)">Voz</text></svg></span><span class="familia-nombre">PouchVoice</span> <span class="familia-frase">Estudio de voz local para tu Mac.</span></a></li>
-</ul>
-<p class="familia-aqui" aria-hidden="true">Estás aquí</p>
-<p class="familia-pie" aria-hidden="true" data-base="Pulsa una carta para abrir su web.">Pulsa una carta para abrir su web.</p>
-</section>
+  <p class="enlaces"><a href="https://github.com/AlessioGonzalez/PouchKit/blob/main/docs/validacion.md">Matriz de validación completa</a></p>
+</div></section>
 
+<section class="claro" id="instalar"><div class="caja instalar">
+  <div>
+    <h2>Instálalo en cuatro pasos</h2>
+    <p class="entrada">Necesitas un Mac con Apple Silicon. El mínimo declarado es macOS 13.</p>
+    <p class="acciones"><a class="boton" href="https://github.com/AlessioGonzalez/PouchKit/releases/latest/download/PouchKit-Mac.zip">Descargar la 2.0</a></p>
+    <p class="aviso"><b>Sin firma de Apple.</b> La app no está notarizada: lleva firma local. Si macOS la bloquea, compílala tú o mira cómo <a href="https://support.apple.com/es-es/guide/mac-help/mh40616/mac">abrir apps de desarrolladores no identificados</a>. No desactives Gatekeeper.</p>
+  </div>
+  <div>
+    <ol>
+      <li><h3>Descarga y descomprime</h3><p>El archivo se llama <code>PouchKit-Mac.zip</code>.</p>
+        <details><summary>Prefiero compilarla yo</summary><p>Necesitas Swift 6 y las herramientas de Xcode. La app queda en <code>build/PouchKit.app</code>.</p>
+        <pre id="orden" tabindex="0">git clone https://github.com/AlessioGonzalez/PouchKit.git
+cd PouchKit
+bash build.sh</pre></details></li>
+      <li><h3>Muévela a Aplicaciones</h3><p>Arrastra <b>PouchKit.app</b> a la carpeta Aplicaciones y ábrela desde ahí. Si tienes una versión anterior abierta, sal de ella antes.</p></li>
+      <li><h3>Elige la regla antes de dar permiso</h3><p>La regla inicial sale de toda la app. Para probar con una sola, elige «Mantener el cierre habitual» y añade esa app como excepción.</p></li>
+      <li><h3>Autoriza Accesibilidad</h3><p>Está en Ajustes del Sistema, Privacidad y seguridad, Accesibilidad. Haz la primera prueba con documentos vacíos.</p></li>
+    </ol>
+    <p class="enlaces"><a href="https://github.com/AlessioGonzalez/PouchKit/blob/main/docs/instalacion.md">Guía completa: reglas, copias y vuelta atrás</a></p>
+  </div>
+</div></section>
+<section class="as" aria-labelledby="t-as"><div class="caja"><div><h2 id="t-as">El as de diamantes</h2><p class="entrada">Kibi, el hámster de Pouch, lleva un botón rojo. Es el que le pide a la app que salga.</p><button class="girar" type="button" hidden>Girar la carta</button></div>
+<div class="carta"><img src="web/pagina/as-kit.webp" width="960" height="1200" loading="lazy" alt="Carta de aluminio negro: el as de diamantes tiene la cara de Kibi y un botón rojo con aro de metal"><video data-src="web/pagina/as-kit.mp4" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div></div></section>
 </main>
-
-<footer>
-  <p>PouchKit es gratis y de código abierto, con licencia MIT. Proyecto independiente de Apple.</p>
-  <nav aria-label="Pie"><a href="https://github.com/AlessioGonzalez/PouchKit">GitHub</a><a href="https://alessiogonzalez.github.io/PouchBrisa/">PouchBrisa</a><a href="https://alessiogonzalez.github.io/pouchvoice/">PouchVoice</a><a href="https://alessiogonzalez.github.io/PouchCerebro/">PouchCerebro</a><a href="https://alessiogonzalez.github.io/Portfolio/">Alessio Gonzalez</a></nav>
-</footer>
-<script src="web/kit.js" defer></script>
-<script type="module" src="web/escena.js"></script>
-<script type="module" src="web/familia.js"></script>
-</body>
+<footer class="pie"><p>Licencia MIT. Proyecto independiente de Apple.</p><nav aria-label="Familia Pouch"><a href="https://alessiogonzalez.github.io/PouchCerebro/">PouchCerebro</a><a href="https://alessiogonzalez.github.io/pouchvoice/">PouchVoice</a><a href="https://alessiogonzalez.github.io/PouchBrisa/">PouchBrisa</a><a href="https://github.com/AlessioGonzalez">GitHub</a></nav></footer>
+<script src="web/pagina/as.js" defer></script></body>
 </html>
